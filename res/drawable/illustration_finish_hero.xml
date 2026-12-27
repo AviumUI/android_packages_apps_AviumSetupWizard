@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="180"
+    android:viewportHeight="180">
+    <!-- Soft outer ring -->
+    <path
+        android:fillColor="@color/avium_brand_soft_halo"
+        android:pathData="M90,14C131.97,14 166,48.03 166,90C166,131.97 131.97,166 90,166C48.03,166 14,131.97 14,90C14,48.03 48.03,14 90,14Z" />
+    <!-- Decorative sparkle dots -->
+    <path
+        android:fillColor="@color/avium_brand_secondary"
+        android:pathData="M142,46m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="@color/avium_brand_container"
+        android:pathData="M38,54m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+    <path
+        android:fillColor="@color/avium_brand_container"
+        android:pathData="M146,132m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <!-- Primary expressive circle -->
+    <path
+        android:fillColor="@color/avium_brand_primary"
+        android:pathData="M90,42C116.51,42 138,63.49 138,90C138,116.51 116.51,138 90,138C63.49,138 42,116.51 42,90C42,63.49 63.49,42 90,42Z" />
+    <!-- Crisp checkmark -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M81.5,112.2L62.8,93.5L69.9,86.4L81.5,98L111.1,68.4L118.2,75.5L81.5,112.2Z" />
+</vector>

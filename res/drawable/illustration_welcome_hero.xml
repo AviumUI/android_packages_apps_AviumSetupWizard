@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Soft outer expressive halo -->
+    <path
+        android:fillColor="@color/avium_brand_soft_halo"
+        android:pathData="M100,14C147.5,14 186,52.5 186,100C186,147.5 147.5,186 100,186C52.5,186 14,147.5 14,100C14,52.5 52.5,14 100,14Z" />
+    <!-- Expressive floating accent dots -->
+    <path
+        android:fillColor="@color/avium_brand_container"
+        android:pathData="M154,48m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:fillColor="@color/avium_brand_container"
+        android:pathData="M42,144m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <!-- Core rounded badge -->
+    <path
+        android:fillColor="@color/avium_brand_container"
+        android:pathData="M100,40C133.14,40 160,66.86 160,100C160,133.14 133.14,160 100,160C66.86,160 40,133.14 40,100C40,66.86 66.86,40 100,40Z" />
+    <!-- Avium geometric emblem -->
+    <path
+        android:fillColor="@color/avium_brand_primary"
+        android:pathData="M100,62L134,130H118.8L100,92.4L81.2,130H66L100,62Z" />
+    <path
+        android:fillColor="@color/avium_brand_secondary"
+        android:pathData="M100,104L112,128H88L100,104Z" />
+</vector>

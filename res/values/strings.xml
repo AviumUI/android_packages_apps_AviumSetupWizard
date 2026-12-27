@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<resources>
+    <string name="app_name">Avium Setup</string>
+
+    <!-- Common navigation actions -->
+    <string name="action_get_started">Get started</string>
+    <string name="action_next">Next</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_skip_anyway">Skip anyway</string>
+    <string name="action_back">Back</string>
+    <string name="action_done">Done</string>
+    <string name="action_start">Start</string>
+    <string name="action_set_up_offline">Set up offline</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_open_settings">Open settings</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_title">Welcome to AviumUI</string>
+    <string name="welcome_subtitle">Let\'s get your device ready in just a few moments.</string>
+    <string name="welcome_language_button">English (United States)</string>
+    <string name="welcome_vision_settings">Vision settings</string>
+    <string name="welcome_emergency_call">Emergency call</string>
+
+    <!-- Locale picker -->
+    <string name="locale_picker_title">Choose your language</string>
+    <string name="locale_picker_subtitle">You can change your system language anytime in Settings.</string>
+    <string name="locale_search_hint">Search languages</string>
+
+    <!-- SIM check -->
+    <string name="sim_check_title">Connect to mobile network</string>
+    <string name="sim_check_subtitle">Insert your SIM card to make calls, send messages, and use mobile data.</string>
+    <string name="sim_status_missing_title">No SIM card detected</string>
+    <string name="sim_status_missing_desc">Insert a SIM card into the tray now, or skip this step and set it up later.</string>
+    <string name="sim_status_ready_title">SIM card detected</string>
+    <string name="sim_status_ready_desc">Your mobile network is ready to use. Tap Next to continue.</string>
+    <string name="sim_tray_hint">Tip: You can also configure an eSIM or dual SIM in Settings after setup.</string>
+
+    <!-- Network setup -->
+    <string name="network_title">Connect to Wi-Fi</string>
+    <string name="network_subtitle">Connect to a Wi-Fi network to sync time, restore backups, and stay up to date.</string>
+    <string name="network_status_disconnected">Not connected</string>
+    <string name="network_status_disconnected_summary">Choose a Wi-Fi network or continue offline.</string>
+    <string name="network_status_connected">Connected to Wi-Fi</string>
+    <string name="network_status_connected_ssid">Connected to %1$s</string>
+    <string name="network_status_connected_summary">Internet access is ready. Tap Next to continue.</string>
+    <string name="network_choose_wifi">Choose Wi-Fi network</string>
+    <string name="network_offline_dialog_title">Continue without Wi-Fi?</string>
+    <string name="network_offline_dialog_message">You can still finish setting up your device and connect to Wi-Fi later in Settings.</string>
+
+    <!-- Date & Time -->
+    <string name="date_time_title">Date &amp; time</string>
+    <string name="date_time_subtitle">Confirm your time zone and clock settings.</string>
+    <string name="date_time_auto_time_title">Set time automatically</string>
+    <string name="date_time_auto_time_summary">Use network-provided time when available</string>
+    <string name="date_time_auto_timezone_title">Set time zone automatically</string>
+    <string name="date_time_auto_timezone_summary">Detect time zone from your network or location</string>
+    <string name="date_time_timezone_label">Time zone</string>
+    <string name="date_time_date_label">Date</string>
+    <string name="date_time_time_label">Time</string>
+    <string name="date_time_pick_timezone_title">Select time zone</string>
+
+    <!-- Restore backup -->
+    <string name="restore_title">Restore apps &amp; data</string>
+    <string name="restore_subtitle">Bring back your apps, settings, and encrypted backups from another device or storage.</string>
+    <string name="restore_card_title">Encrypted backup available</string>
+    <string name="restore_card_summary">Launch your backup provider to restore previous data, or tap Skip to start fresh.</string>
+    <string name="restore_action_launch">Restore from backup</string>
+    <string name="restore_status_done">Restore completed. Tap Next to continue.</string>
+
+    <!-- Location & Privacy -->
+    <string name="location_privacy_title">Location &amp; privacy</string>
+    <string name="location_privacy_subtitle">Choose how your device uses location and scanning services.</string>
+    <string name="location_use_location_title">Use location</string>
+    <string name="location_use_location_summary">Allow apps with permission to determine your approximate or precise location</string>
+    <string name="location_scanning_title">Wi-Fi &amp; Bluetooth scanning</string>
+    <string name="location_scanning_summary">Improve location accuracy by allowing system services to scan nearby networks and devices</string>
+    <string name="location_privacy_note">AviumUI respects your privacy. No analytics or telemetry are collected by this setup wizard, and you can review every permission anytime in Settings.</string>
+
+    <!-- Biometrics & Screen Lock -->
+    <string name="security_title">Protect your device</string>
+    <string name="security_subtitle">Set a screen lock or enroll biometrics to keep your personal data secure.</string>
+    <string name="security_screen_lock_title">Screen lock</string>
+    <string name="security_screen_lock_summary">Set up a PIN, pattern, or password</string>
+    <string name="security_screen_lock_configured">Screen lock is set</string>
+    <string name="security_biometrics_title">Fingerprint &amp; face unlock</string>
+    <string name="security_biometrics_summary">Unlock quickly using your biometrics</string>
+    <string name="security_biometrics_configured">Biometrics enrolled</string>
+    <string name="security_skip_dialog_title">Skip screen protection?</string>
+    <string name="security_skip_dialog_message">Without a screen lock, anyone who picks up this device can access your apps and data. You can always set one up later in Settings.</string>
+
+    <!-- Appearance -->
+    <string name="appearance_title">Choose your look</string>
+    <string name="appearance_subtitle">Pick a theme style that feels right for your display.</string>
+    <string name="appearance_light_title">Light</string>
+    <string name="appearance_light_summary">Clean, bright Material 3 surfaces for daytime clarity</string>
+    <string name="appearance_dark_title">Dark</string>
+    <string name="appearance_dark_summary">Comfortable dark surfaces that reduce glare in low light</string>
+    <string name="appearance_pure_black_title">Pure Black</string>
+    <string name="appearance_pure_black_summary">True #000000 OLED dark surfaces for maximum contrast</string>
+    <string name="appearance_hint">Dynamic color automatically adapts accents to your wallpaper. You can customize colors anytime in Wallpaper &amp; style.</string>
+
+    <!-- System Navigation -->
+    <string name="navigation_title">System navigation</string>
+    <string name="navigation_subtitle">Choose how you move between apps and return to Home.</string>
+    <string name="navigation_gesture_title">Gesture navigation</string>
+    <string name="navigation_gesture_summary">Swipe up for Home, hold for Recents, and swipe from either edge to go back</string>
+    <string name="navigation_three_button_title">3-button navigation</string>
+    <string name="navigation_three_button_summary">Use classic Back, Home, and Recents buttons at the bottom of the screen</string>
+    <string name="navigation_hint_title">Show navigation bar pill</string>
+    <string name="navigation_hint_summary">Display the bottom gesture indicator bar</string>
+
+    <!-- Finish screen -->
+    <string name="finish_title">You\'re all set</string>
+    <string name="finish_subtitle">Your device is configured and ready to explore AviumUI.</string>
+    <string name="finish_card_headline">Welcome home</string>
+    <string name="finish_card_summary">You can adjust appearance, navigation, security, and AviumUI customizations anytime in Settings.</string>
+
+    <!-- Accessibility content descriptions -->
+    <string name="cd_avium_logo">AviumUI emblem</string>
+    <string name="cd_selected">Selected</string>
+    <string name="cd_sim_card">SIM card</string>
+    <string name="cd_wifi">Wi-Fi</string>
+    <string name="cd_privacy_shield">Privacy protection</string>
+    <string name="cd_security_lock">Screen lock</string>
+    <string name="cd_fingerprint">Biometrics</string>
+    <string name="cd_setup_complete">Setup complete</string>
+</resources>

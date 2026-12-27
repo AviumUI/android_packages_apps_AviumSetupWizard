@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="80dp"
+    android:viewportWidth="96"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="@color/preview_nav_surface"
+        android:pathData="M12,4h72c4.42,0 8,3.58 8,8v56c0,4.42 -3.58,8 -8,8H12c-4.42,0 -8,-3.58 -8,-8V12C4,7.58 7.58,4 12,4z" />
+    <!-- App content area -->
+    <path
+        android:fillColor="@color/preview_nav_card"
+        android:pathData="M18,14h60c2.21,0 4,1.79 4,4v34c0,2.21 -1.79,4 -4,4H18c-2.21,0 -4,-1.79 -4,-4V18C14,15.79 15.79,14 18,14z" />
+    <!-- Bottom navigation bar strip -->
+    <path
+        android:fillColor="@color/preview_nav_bar"
+        android:pathData="M4,60h88v8c0,4.42 -3.58,8 -8,8H12c-4.42,0 -8,-3.58 -8,-8V60z" />
+    <!-- Back triangle -->
+    <path
+        android:fillColor="@color/preview_nav_pill"
+        android:pathData="M22,68l8,-4.5v9L22,68z" />
+    <!-- Home circle -->
+    <path
+        android:fillColor="@color/preview_nav_pill"
+        android:pathData="M48,68m-4.5,0a4.5,4.5 0,1 1,9 0a4.5,4.5 0,1 1,-9 0" />
+    <!-- Recents square -->
+    <path
+        android:fillColor="@color/preview_nav_pill"
+        android:pathData="M67,63.5h8c0.83,0 1.5,0.67 1.5,1.5v6c0,0.83 -0.67,1.5 -1.5,1.5h-8c-0.83,0 -1.5,-0.67 -1.5,-1.5v-6C65.5,64.17 66.17,63.5 67,63.5z" />
+</vector>

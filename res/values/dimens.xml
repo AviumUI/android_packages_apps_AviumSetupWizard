@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<resources>
+    <dimen name="avium_space_xs">4dp</dimen>
+    <dimen name="avium_space_sm">8dp</dimen>
+    <dimen name="avium_space_md">12dp</dimen>
+    <dimen name="avium_space_lg">16dp</dimen>
+    <dimen name="avium_space_xl">20dp</dimen>
+    <dimen name="avium_space_xxl">24dp</dimen>
+    <dimen name="avium_space_hero">32dp</dimen>
+
+    <dimen name="avium_card_corner_radius">24dp</dimen>
+    <dimen name="avium_card_corner_radius_sm">18dp</dimen>
+    <dimen name="avium_pill_corner_radius">28dp</dimen>
+    <dimen name="avium_card_stroke_width">1.5dp</dimen>
+    <dimen name="avium_card_padding">18dp</dimen>
+
+    <dimen name="avium_icon_size_sm">20dp</dimen>
+    <dimen name="avium_icon_size_md">24dp</dimen>
+    <dimen name="avium_icon_size_lg">32dp</dimen>
+    <dimen name="avium_hero_illustration_size">184dp</dimen>
+    <dimen name="avium_finish_illustration_size">168dp</dimen>
+    <dimen name="avium_theme_preview_width">72dp</dimen>
+    <dimen name="avium_theme_preview_height">96dp</dimen>
+    <dimen name="avium_nav_preview_width">96dp</dimen>
+    <dimen name="avium_nav_preview_height">80dp</dimen>
+</resources>

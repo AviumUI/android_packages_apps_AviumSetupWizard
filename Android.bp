@@ -1,0 +1,51 @@
+//
+// Copyright (C) 2026 The AviumUI Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+
+android_app {
+    name: "AviumSetupWizard",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    certificate: "platform",
+    privileged: true,
+    privapp_allowlist: "privapp-permissions-org.avium.setupwizard.xml",
+    system_ext_specific: true,
+    platform_apis: true,
+
+    overrides: ["Provision"],
+
+    optimize: {
+        enabled: true,
+        optimize: true,
+        shrink_resources: false,
+        proguard_flags_files: ["proguard.flags"],
+    },
+
+    static_libs: [
+        "androidx.activity_activity",
+        "androidx.appcompat_appcompat",
+        "androidx.core_core-ktx",
+        "androidx.recyclerview_recyclerview",
+        "com.google.android.material_material",
+        "SettingsLib",
+        "setupcompat",
+        "setupdesign",
+        "setupdesign-lottie-animation-view",
+        "setupdesign-lottie-loading-layout",
+    ],
+}

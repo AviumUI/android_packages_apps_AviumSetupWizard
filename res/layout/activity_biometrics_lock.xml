@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<com.google.android.setupdesign.GlifLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/setup_wizard_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:icon="@drawable/ic_security_lock"
+    app:sucHeaderText="@string/security_title"
+    app:sudDescriptionText="@string/security_subtitle">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/avium_space_md"
+        android:paddingBottom="@dimen/avium_space_lg">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_screen_lock"
+            style="@style/Widget.AviumSetup.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/avium_card_padding">
+
+                <ImageView
+                    android:layout_width="@dimen/avium_icon_size_lg"
+                    android:layout_height="@dimen/avium_icon_size_lg"
+                    android:contentDescription="@string/cd_security_lock"
+                    android:src="@drawable/ic_security_lock" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/avium_space_lg"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_screen_lock_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/security_screen_lock_title"
+                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/text_screen_lock_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/security_screen_lock_summary"
+                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/icon_screen_lock_chevron"
+                    android:layout_width="@dimen/avium_icon_size_md"
+                    android:layout_height="@dimen/avium_icon_size_md"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_biometrics"
+            style="@style/Widget.AviumSetup.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/avium_space_md"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/avium_card_padding">
+
+                <ImageView
+                    android:layout_width="@dimen/avium_icon_size_lg"
+                    android:layout_height="@dimen/avium_icon_size_lg"
+                    android:contentDescription="@string/cd_fingerprint"
+                    android:src="@drawable/ic_fingerprint" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/avium_space_lg"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_biometrics_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/security_biometrics_title"
+                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
+
+                    <TextView
+                        android:id="@+id/text_biometrics_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/security_biometrics_summary"
+                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/icon_biometrics_chevron"
+                    android:layout_width="@dimen/avium_icon_size_md"
+                    android:layout_height="@dimen/avium_icon_size_md"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</com.google.android.setupdesign.GlifLayout>

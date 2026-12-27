@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<resources>
+    <string name="app_name">Avium 設定精靈</string>
+
+    <!-- 通用導覽操作 -->
+    <string name="action_get_started">開始使用</string>
+    <string name="action_next">下一步</string>
+    <string name="action_skip">略過</string>
+    <string name="action_skip_anyway">仍然略過</string>
+    <string name="action_back">返回</string>
+    <string name="action_done">完成</string>
+    <string name="action_start">立即開始</string>
+    <string name="action_set_up_offline">離線設定</string>
+    <string name="action_continue">繼續</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_open_settings">開啟設定</string>
+
+    <!-- 歡迎畫面 -->
+    <string name="welcome_title">歡迎使用 AviumUI</string>
+    <string name="welcome_subtitle">只需幾個步驟，即可完成裝置初始設定。</string>
+    <string name="welcome_language_button">繁體中文（台灣）</string>
+    <string name="welcome_vision_settings">視覺輔助設定</string>
+    <string name="welcome_emergency_call">緊急電話</string>
+
+    <!-- 語言選擇 -->
+    <string name="locale_picker_title">選擇系統語言</string>
+    <string name="locale_picker_subtitle">您隨時可以在「設定」中變更系統語言。</string>
+    <string name="locale_search_hint">搜尋語言</string>
+
+    <!-- SIM 卡檢查 -->
+    <string name="sim_check_title">連線至行動網路</string>
+    <string name="sim_check_subtitle">插入 SIM 卡即可撥打電話、傳送訊息及使用行動數據。</string>
+    <string name="sim_status_missing_title">未偵測到 SIM 卡</string>
+    <string name="sim_status_missing_desc">請立即將 SIM 卡插入卡槽，或略過此步驟稍後設定。</string>
+    <string name="sim_status_ready_title">已偵測到 SIM 卡</string>
+    <string name="sim_status_ready_desc">行動網路已準備就緒，請輕觸「下一步」繼續。</string>
+    <string name="sim_tray_hint">提示：完成設定後，您也可以在「設定」中配置 eSIM 或雙卡偏好。</string>
+
+    <!-- 網路設定 -->
+    <string name="network_title">連線至 Wi-Fi</string>
+    <string name="network_subtitle">連線至 Wi-Fi 網路以同步時間、還原備份並保持系統最新狀態。</string>
+    <string name="network_status_disconnected">尚未連線</string>
+    <string name="network_status_disconnected_summary">選擇 Wi-Fi 網路，或先以離線模式繼續。</string>
+    <string name="network_status_connected">已連線至 Wi-Fi</string>
+    <string name="network_status_connected_ssid">已連線至 %1$s</string>
+    <string name="network_status_connected_summary">網路已就緒，輕觸「下一步」繼續。</string>
+    <string name="network_choose_wifi">選擇 Wi-Fi 網路</string>
+    <string name="network_offline_dialog_title">不連線至 Wi-Fi 繼續？</string>
+    <string name="network_offline_dialog_message">您仍可完成裝置初始設定，稍後隨時於「設定」中連線至 Wi-Fi。</string>
+
+    <!-- 日期與時間 -->
+    <string name="date_time_title">日期和時間</string>
+    <string name="date_time_subtitle">確認您所在的時區與系統時鐘設定。</string>
+    <string name="date_time_auto_time_title">自動設定時間</string>
+    <string name="date_time_auto_time_summary">可用時採用網路提供的時間</string>
+    <string name="date_time_auto_timezone_title">自動設定時區</string>
+    <string name="date_time_auto_timezone_summary">依據網路或位置資訊自動偵測時區</string>
+    <string name="date_time_timezone_label">時區</string>
+    <string name="date_time_date_label">日期</string>
+    <string name="date_time_time_label">時間</string>
+    <string name="date_time_pick_timezone_title">選擇時區</string>
+
+    <!-- 還原備份 -->
+    <string name="restore_title">還原應用程式和資料</string>
+    <string name="restore_subtitle">從其他裝置或加密備份還原您的應用程式、設定與資料。</string>
+    <string name="restore_card_title">支援加密備份還原</string>
+    <string name="restore_card_summary">啟動備份服務還原先前資料，或輕觸「略過」以全新狀態開始。</string>
+    <string name="restore_action_launch">從備份還原</string>
+    <string name="restore_status_done">還原已完成，輕觸「下一步」繼續。</string>
+
+    <!-- 位置與隱私 -->
+    <string name="location_privacy_title">位置資訊與隱私權</string>
+    <string name="location_privacy_subtitle">選擇裝置使用定位與附近掃描服務的方式。</string>
+    <string name="location_use_location_title">使用位置資訊</string>
+    <string name="location_use_location_summary">允許已授權的應用程式存取您的大約或精確位置</string>
+    <string name="location_scanning_title">Wi-Fi 與藍牙掃描</string>
+    <string name="location_scanning_summary">允許系統服務掃描附近網路與裝置以提升定位準確度</string>
+    <string name="location_privacy_note">AviumUI 重視您的隱私。此設定精靈不會收集任何分析或遙測資料，您隨時可在「設定」中檢視並管理權限。</string>
+
+    <!-- 生物辨識與螢幕鎖定 -->
+    <string name="security_title">保護您的裝置</string>
+    <string name="security_subtitle">設定螢幕鎖定或註冊生物辨識，保護您的個人資料安全。</string>
+    <string name="security_screen_lock_title">螢幕鎖定</string>
+    <string name="security_screen_lock_summary">設定 PIN 碼、圖形或密碼</string>
+    <string name="security_screen_lock_configured">已設定螢幕鎖定</string>
+    <string name="security_biometrics_title">指紋與臉部解鎖</string>
+    <string name="security_biometrics_summary">透過生物辨識快速安全地解鎖裝置</string>
+    <string name="security_biometrics_configured">已註冊生物辨識</string>
+    <string name="security_skip_dialog_title">略過螢幕保護？</string>
+    <string name="security_skip_dialog_message">若未設定螢幕鎖定，任何取得此裝置的人皆可存取您的應用程式和資料。您隨時可於「設定」中新增。</string>
+
+    <!-- 外觀主題 -->
+    <string name="appearance_title">選擇外觀主題</string>
+    <string name="appearance_subtitle">為您的螢幕挑選最合適的視覺風格。</string>
+    <string name="appearance_light_title">淺色</string>
+    <string name="appearance_light_summary">清爽明亮的 Material 3 淺色介面，日間閱讀清晰舒適</string>
+    <string name="appearance_dark_title">深色</string>
+    <string name="appearance_dark_summary">柔和沉穩的深色介面，低光源環境下更護眼</string>
+    <string name="appearance_pure_black_title">純黑</string>
+    <string name="appearance_pure_black_summary">專為 OLED 螢幕打造的純粹 #000000 深黑背景，對比更出色</string>
+    <string name="appearance_hint">動態色彩會依照桌布自動調整主題色調，您隨時可在「桌布與樣式」中自訂外觀。</string>
+
+    <!-- 系統導覽 -->
+    <string name="navigation_title">系統導覽方式</string>
+    <string name="navigation_subtitle">選擇切換應用程式與返回主畫面的操作方式。</string>
+    <string name="navigation_gesture_title">手勢導覽</string>
+    <string name="navigation_gesture_summary">從底部向上滑動返回主畫面、上滑停頓切換應用程式、從側邊滑動返回</string>
+    <string name="navigation_three_button_title">三按鈕導覽</string>
+    <string name="navigation_three_button_summary">在螢幕底部顯示經典的返回、主畫面與總覽按鈕</string>
+    <string name="navigation_hint_title">顯示手勢提示列</string>
+    <string name="navigation_hint_summary">在螢幕底部顯示手勢導覽指示條</string>
+
+    <!-- 完成畫面 -->
+    <string name="finish_title">全部準備就緒</string>
+    <string name="finish_subtitle">您的裝置已完成設定，立即開始體驗 AviumUI。</string>
+    <string name="finish_card_headline">歡迎使用</string>
+    <string name="finish_card_summary">您隨時可以在「設定」中調整外觀主題、導覽方式、安全性與 AviumUI 專屬個人化選項。</string>
+
+    <!-- 無障礙內容說明 -->
+    <string name="cd_avium_logo">AviumUI 標誌</string>
+    <string name="cd_selected">已選取</string>
+    <string name="cd_sim_card">SIM 卡</string>
+    <string name="cd_wifi">Wi-Fi</string>
+    <string name="cd_privacy_shield">隱私保護</string>
+    <string name="cd_security_lock">螢幕鎖定</string>
+    <string name="cd_fingerprint">生物辨識</string>
+    <string name="cd_setup_complete">設定完成</string>
+</resources>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<resources>
+    <string name="app_name">Avium 设置向导</string>
+
+    <!-- 通用导航操作 -->
+    <string name="action_get_started">开始使用</string>
+    <string name="action_next">下一步</string>
+    <string name="action_skip">跳过</string>
+    <string name="action_skip_anyway">仍然跳过</string>
+    <string name="action_back">返回</string>
+    <string name="action_done">完成</string>
+    <string name="action_start">立即进入</string>
+    <string name="action_set_up_offline">离线设置</string>
+    <string name="action_continue">继续</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_open_settings">打开设置</string>
+
+    <!-- 欢迎页 -->
+    <string name="welcome_title">欢迎使用 AviumUI</string>
+    <string name="welcome_subtitle">只需几步，即可完成设备初始化配置。</string>
+    <string name="welcome_language_button">简体中文（中国）</string>
+    <string name="welcome_vision_settings">视觉辅助设置</string>
+    <string name="welcome_emergency_call">紧急呼叫</string>
+
+    <!-- 语言选择 -->
+    <string name="locale_picker_title">选择系统语言</string>
+    <string name="locale_picker_subtitle">您可以随时在“设置”中更改语言。</string>
+    <string name="locale_search_hint">搜索语言</string>
+
+    <!-- SIM 卡检查 -->
+    <string name="sim_check_title">连接移动网络</string>
+    <string name="sim_check_subtitle">插入 SIM 卡即可拨打电话、收发短信并使用移动数据。</string>
+    <string name="sim_status_missing_title">未检测到 SIM 卡</string>
+    <string name="sim_status_missing_desc">请立即将 SIM 卡插入卡槽，或跳过此步骤稍后设置。</string>
+    <string name="sim_status_ready_title">已检测到 SIM 卡</string>
+    <string name="sim_status_ready_desc">移动网络已准备就绪，请点按“下一步”继续。</string>
+    <string name="sim_tray_hint">提示：设置完成后，您还可以在“设置”中配置 eSIM 或双卡偏好。</string>
+
+    <!-- 网络设置 -->
+    <string name="network_title">连接 WLAN</string>
+    <string name="network_subtitle">连接 WLAN 网络以同步时间、恢复备份并保持系统更新。</string>
+    <string name="network_status_disconnected">尚未连接</string>
+    <string name="network_status_disconnected_summary">选择可用 WLAN 网络，或先以离线方式继续。</string>
+    <string name="network_status_connected">已连接 WLAN</string>
+    <string name="network_status_connected_ssid">已连接到 %1$s</string>
+    <string name="network_status_connected_summary">网络已就绪，点按“下一步”继续。</string>
+    <string name="network_choose_wifi">选择 WLAN 网络</string>
+    <string name="network_offline_dialog_title">不连接 WLAN 继续？</string>
+    <string name="network_offline_dialog_message">您仍可完成设备初始化设置，稍后随时在“设置”中连接 WLAN。</string>
+
+    <!-- 日期与时间 -->
+    <string name="date_time_title">日期和时间</string>
+    <string name="date_time_subtitle">确认您所在的时区和系统时间设置。</string>
+    <string name="date_time_auto_time_title">自动设置时间</string>
+    <string name="date_time_auto_time_summary">可用时使用网络提供的时间</string>
+    <string name="date_time_auto_timezone_title">自动设置时区</string>
+    <string name="date_time_auto_timezone_summary">根据网络或位置信息自动识别时区</string>
+    <string name="date_time_timezone_label">时区</string>
+    <string name="date_time_date_label">日期</string>
+    <string name="date_time_time_label">时间</string>
+    <string name="date_time_pick_timezone_title">选择时区</string>
+
+    <!-- 恢复备份 -->
+    <string name="restore_title">恢复应用和数据</string>
+    <string name="restore_subtitle">从其他设备或加密存储中恢复您的应用、设置与备份数据。</string>
+    <string name="restore_card_title">支持加密备份恢复</string>
+    <string name="restore_card_summary">打开备份服务恢复历史数据，或点按“跳过”以全新设备开始。</string>
+    <string name="restore_action_launch">从备份恢复</string>
+    <string name="restore_status_done">恢复已完成，点按“下一步”继续。</string>
+
+    <!-- 位置与隐私 -->
+    <string name="location_privacy_title">位置信息与隐私</string>
+    <string name="location_privacy_subtitle">选择设备使用位置信息与附近扫描服务的方式。</string>
+    <string name="location_use_location_title">使用位置信息</string>
+    <string name="location_use_location_summary">允许已授权的应用获取您的粗略或精确位置</string>
+    <string name="location_scanning_title">WLAN 和蓝牙扫描</string>
+    <string name="location_scanning_summary">允许系统服务扫描附近网络与设备以提升定位精度</string>
+    <string name="location_privacy_note">AviumUI 尊重您的隐私。此设置向导不会收集任何分析或遥测数据，您随时可在“设置”中管理各项权限。</string>
+
+    <!-- 生物识别与锁屏 -->
+    <string name="security_title">保护您的设备</string>
+    <string name="security_subtitle">设置屏幕锁定或录入生物识别信息，守护个人数据安全。</string>
+    <string name="security_screen_lock_title">屏幕锁定</string>
+    <string name="security_screen_lock_summary">设置 PIN 码、图案或密码</string>
+    <string name="security_screen_lock_configured">已设置屏幕锁定</string>
+    <string name="security_biometrics_title">指纹与面部解锁</string>
+    <string name="security_biometrics_summary">使用生物识别快速安全地解锁设备</string>
+    <string name="security_biometrics_configured">已录入生物识别</string>
+    <string name="security_skip_dialog_title">跳过屏幕保护？</string>
+    <string name="security_skip_dialog_message">如果不设置屏幕锁定，任何拿到此设备的人都可以访问您的应用和数据。您也可以稍后在“设置”中添加。</string>
+
+    <!-- 外观主题 -->
+    <string name="appearance_title">选择主题外观</string>
+    <string name="appearance_subtitle">为您的屏幕挑选最契合的视觉风格。</string>
+    <string name="appearance_light_title">浅色</string>
+    <string name="appearance_light_summary">清爽明亮的 Material 3 浅色界面，日间阅读更清晰</string>
+    <string name="appearance_dark_title">深色</string>
+    <string name="appearance_dark_summary">柔和舒适的深色界面，暗光环境下更护眼</string>
+    <string name="appearance_pure_black_title">纯粹黑</string>
+    <string name="appearance_pure_black_summary">面向 OLED 屏幕的纯正 #000000 深黑背景，对比更极致</string>
+    <string name="appearance_hint">动态取色会根据壁纸自动适配主题色调，您随时可在“壁纸和样式”中个性化定制。</string>
+
+    <!-- 系统导航 -->
+    <string name="navigation_title">系统导航方式</string>
+    <string name="navigation_subtitle">选择切换应用与返回主屏幕的操作方式。</string>
+    <string name="navigation_gesture_title">手势导航</string>
+    <string name="navigation_gesture_summary">底部上滑返回桌面，上滑停顿查看最近任务，屏幕两侧向内滑动返回</string>
+    <string name="navigation_three_button_title">三按钮导航</string>
+    <string name="navigation_three_button_summary">在屏幕底部显示经典的返回、主屏幕与最近任务按键</string>
+    <string name="navigation_hint_title">显示手势提示条</string>
+    <string name="navigation_hint_summary">在屏幕底部显示手势导航小白条</string>
+
+    <!-- 完成页 -->
+    <string name="finish_title">全部准备就绪</string>
+    <string name="finish_subtitle">您的设备已完成配置，即刻开启 AviumUI 体验。</string>
+    <string name="finish_card_headline">欢迎回家</string>
+    <string name="finish_card_summary">您随时可以在“设置”中调整主题外观、导航方式、安全选项及 AviumUI 专属定制功能。</string>
+
+    <!-- 无障碍描述 -->
+    <string name="cd_avium_logo">AviumUI 徽标</string>
+    <string name="cd_selected">已选中</string>
+    <string name="cd_sim_card">SIM 卡</string>
+    <string name="cd_wifi">WLAN</string>
+    <string name="cd_privacy_shield">隐私保护</string>
+    <string name="cd_security_lock">屏幕锁定</string>
+    <string name="cd_fingerprint">生物识别</string>
+    <string name="cd_setup_complete">设置完成</string>
+</resources>
