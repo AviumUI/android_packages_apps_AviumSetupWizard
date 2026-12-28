@@ -32,11 +32,13 @@ data class SetupSessionState(
     var pureBlackEnabled: Boolean = false,
     val completedSteps: MutableSet<SetupStep> = linkedSetOf(),
     var statusBarLocked: Boolean = false,
+    var bootHandoffPlayed: Boolean = false,
+    var lockRefreshRate: Boolean = false,
+    var maxRefreshRateHz: Int = 60,
 )
 
 /**
  * Application entry point for AviumSetupWizard.
- * Manages transient setup session state and status bar lockdown during first-run provisioning.
  */
 class AviumSetupApp : Application() {
 
@@ -47,10 +49,6 @@ class AviumSetupApp : Application() {
         instance = this
     }
 
-    /**
-     * Disables or restores status bar expansion, notifications, recents, home, and search
-     * while the device is going through initial setup.
-     */
     fun setStatusBarDisabled(disabled: Boolean) {
         val statusBarManager = getSystemService(StatusBarManager::class.java)
         if (statusBarManager == null) {

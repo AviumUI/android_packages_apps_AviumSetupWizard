@@ -16,20 +16,27 @@
 
 package org.avium.setupwizard.core
 
+import android.app.Activity
+import android.graphics.Color
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
 import com.google.android.setupcompat.util.WizardManagerHelper
 
 /**
  * Priority HOME trampoline for first-boot provisioning.
  *
- * If the device and user are already provisioned, immediately disables itself and hands off to
- * the real launcher. Otherwise locks down the status bar and launches [SetupStep.WELCOME].
+ * Uses a pure-black, animation-free window so the final frame of the Avium bootanimation
+ * hands off seamlessly into [WelcomeActivity] without any white flash or transition jump.
  */
 class SetupEntryActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
 
         if (WizardManagerHelper.isDeviceProvisioned(this) &&
             WizardManagerHelper.isUserSetupComplete(this)
@@ -38,14 +45,19 @@ class SetupEntryActivity : AppCompatActivity() {
             return
         }
 
-        AviumSetupApp.get(this).setStatusBarDisabled(true)
+        val app = AviumSetupApp.get(this)
+        app.setStatusBarDisabled(true)
 
         val welcomeIntent = SetupFlowManager.createSetupIntent(
             context = this,
             step = SetupStep.WELCOME,
             source = intent,
-        )
+        ).apply {
+            putExtra(SetupFlowManager.EXTRA_BOOT_HANDOFF, !app.sessionState.bootHandoffPlayed)
+        }
         startActivity(welcomeIntent)
+        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN, 0, 0)
         finish()
+        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE, 0, 0)
     }
 }
