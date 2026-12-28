@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="suwBg" format="color|reference" />
+    <attr name="suwSurface" format="color|reference" />
+    <attr name="suwContainer" format="color|reference" />
+    <attr name="suwContainerHigh" format="color|reference" />
+    <attr name="suwOnSurface" format="color|reference" />
+    <attr name="suwOnVariant" format="color|reference" />
+    <attr name="suwPrimary" format="color|reference" />
+    <attr name="suwOnPrimary" format="color|reference" />
+    <attr name="suwPrimaryContainer" format="color|reference" />
+    <attr name="suwOnPrimaryContainer" format="color|reference" />
+    <attr name="suwOutline" format="color|reference" />
+</resources>

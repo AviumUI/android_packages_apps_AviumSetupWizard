@@ -1,199 +1,350 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Copyright (C) 2026 The AviumUI Project
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
-<com.google.android.setupdesign.GlifLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/setup_wizard_layout"
+    android:id="@+id/appearance_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:icon="@drawable/ic_palette"
-    app:sucHeaderText="@string/appearance_title"
-    app:sudDescriptionText="@string/appearance_subtitle">
+    android:background="?attr/suwBg"
+    android:orientation="vertical">
+
+    <include layout="@layout/include_suw_header" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
         android:orientation="vertical"
-        android:paddingTop="@dimen/avium_space_md"
-        android:paddingBottom="@dimen/avium_space_lg">
+        android:paddingHorizontal="24dp">
 
-        <!-- Light theme option -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_theme_light"
-            style="@style/Widget.AviumSetup.SelectableCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/avium_space_lg">
-
-                <ImageView
-                    android:layout_width="@dimen/avium_theme_preview_width"
-                    android:layout_height="@dimen/avium_theme_preview_height"
-                    android:contentDescription="@string/appearance_light_title"
-                    android:src="@drawable/preview_theme_light" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/avium_space_lg"
-                    android:layout_marginEnd="@dimen/avium_space_sm"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/appearance_light_title"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/avium_space_xs"
-                        android:text="@string/appearance_light_summary"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
-                </LinearLayout>
-
-                <RadioButton
-                    android:id="@+id/radio_theme_light"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clickable="false"
-                    android:focusable="false" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Dark theme option -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_theme_dark"
-            style="@style/Widget.AviumSetup.SelectableCard"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/avium_space_md">
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <!-- Light -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_theme_light"
+                style="@style/Widget.AviumSetup.SelectableCard"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/avium_space_lg">
-
-                <ImageView
-                    android:layout_width="@dimen/avium_theme_preview_width"
-                    android:layout_height="@dimen/avium_theme_preview_height"
-                    android:contentDescription="@string/appearance_dark_title"
-                    android:src="@drawable/preview_theme_dark" />
+                android:layout_weight="1"
+                app:cardCornerRadius="24dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/avium_space_lg"
-                    android:layout_marginEnd="@dimen/avium_space_sm"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="208dp"
+                        android:background="@drawable/bg_mini_phone_light"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="09:30"
+                            android:textColor="#132238"
+                            android:textSize="18sp" />
+
+                        <View
+                            android:layout_width="28dp"
+                            android:layout_height="3dp"
+                            android:layout_marginTop="6dp"
+                            android:alpha="0.4"
+                            android:background="#303846" />
+
+                        <Space
+                            android:layout_width="1dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_mini_card_light"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <View
+                                android:layout_width="48dp"
+                                android:layout_height="5dp"
+                                android:background="@drawable/bg_pill_solid_accent" />
+
+                            <View
+                                android:layout_width="30dp"
+                                android:layout_height="4dp"
+                                android:layout_marginTop="5dp"
+                                android:alpha="0.28"
+                                android:background="#303846" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="4dp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:background="@drawable/bg_pill_solid_accent" />
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_pill_solid_teal" />
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_mini_card_light" />
+                        </LinearLayout>
+                    </LinearLayout>
 
                     <TextView
+                        android:id="@+id/label_theme_light"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/appearance_dark_title"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/avium_space_xs"
-                        android:text="@string/appearance_dark_summary"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="6dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/appearance_light_short"
+                        android:textColor="?attr/suwOnSurface"
+                        android:textSize="16sp" />
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <RadioButton
-                    android:id="@+id/radio_theme_dark"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clickable="false"
-                    android:focusable="false" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="1dp" />
 
-        <!-- Pure Black OLED theme option -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_theme_pure_black"
-            style="@style/Widget.AviumSetup.SelectableCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/avium_space_md">
-
-            <LinearLayout
-                android:layout_width="match_parent"
+            <!-- Dark -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_theme_dark"
+                style="@style/Widget.AviumSetup.SelectableCard"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/avium_space_lg">
-
-                <ImageView
-                    android:layout_width="@dimen/avium_theme_preview_width"
-                    android:layout_height="@dimen/avium_theme_preview_height"
-                    android:contentDescription="@string/appearance_pure_black_title"
-                    android:src="@drawable/preview_theme_pure_black" />
+                android:layout_weight="1"
+                app:cardCornerRadius="24dp">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/avium_space_lg"
-                    android:layout_marginEnd="@dimen/avium_space_sm"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="208dp"
+                        android:background="@drawable/bg_mini_phone_dark"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="09:30"
+                            android:textColor="#EEF4FF"
+                            android:textSize="18sp" />
+
+                        <View
+                            android:layout_width="28dp"
+                            android:layout_height="3dp"
+                            android:layout_marginTop="6dp"
+                            android:alpha="0.4"
+                            android:background="#CBD5E1" />
+
+                        <Space
+                            android:layout_width="1dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_mini_card_dark"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <View
+                                android:layout_width="48dp"
+                                android:layout_height="5dp"
+                                android:background="@drawable/bg_pill_solid_accent_dark" />
+
+                            <View
+                                android:layout_width="30dp"
+                                android:layout_height="4dp"
+                                android:layout_marginTop="5dp"
+                                android:alpha="0.32"
+                                android:background="#CBD5E1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="4dp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:background="@drawable/bg_pill_solid_accent_dark" />
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_pill_solid_teal" />
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_mini_card_dark" />
+                        </LinearLayout>
+                    </LinearLayout>
 
                     <TextView
+                        android:id="@+id/label_theme_dark"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/appearance_pure_black_title"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/avium_space_xs"
-                        android:text="@string/appearance_pure_black_summary"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="6dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/appearance_dark_short"
+                        android:textColor="?attr/suwOnSurface"
+                        android:textSize="16sp" />
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <RadioButton
-                    android:id="@+id/radio_theme_pure_black"
-                    android:layout_width="wrap_content"
+            <Space
+                android:layout_width="10dp"
+                android:layout_height="1dp" />
+
+            <!-- Pure Black -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_theme_pure_black"
+                style="@style/Widget.AviumSetup.SelectableCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:cardCornerRadius="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:clickable="false"
-                    android:focusable="false" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="8dp">
 
-        <TextView
-            android:id="@+id/text_theme_hint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/avium_space_lg"
-            android:paddingStart="@dimen/avium_space_sm"
-            android:paddingEnd="@dimen/avium_space_sm"
-            android:text="@string/appearance_hint"
-            android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="208dp"
+                        android:background="@drawable/bg_mini_phone_black"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="09:30"
+                            android:textColor="#F2F5FA"
+                            android:textSize="18sp" />
+
+                        <View
+                            android:layout_width="28dp"
+                            android:layout_height="3dp"
+                            android:layout_marginTop="6dp"
+                            android:alpha="0.4"
+                            android:background="#E2E8F0" />
+
+                        <Space
+                            android:layout_width="1dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_mini_card_black"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <View
+                                android:layout_width="48dp"
+                                android:layout_height="5dp"
+                                android:background="@drawable/bg_pill_solid_accent_dark" />
+
+                            <View
+                                android:layout_width="30dp"
+                                android:layout_height="4dp"
+                                android:layout_marginTop="5dp"
+                                android:alpha="0.32"
+                                android:background="#E2E8F0" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="4dp"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:background="@drawable/bg_pill_solid_accent_dark" />
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_pill_solid_teal" />
+
+                            <View
+                                android:layout_width="11dp"
+                                android:layout_height="11dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/bg_mini_card_black" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/label_theme_pure_black"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="6dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/appearance_black_short"
+                        android:textColor="?attr/suwOnSurface"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
     </LinearLayout>
-</com.google.android.setupdesign.GlifLayout>
+
+    <include layout="@layout/include_suw_footer" />
+</LinearLayout>
