@@ -32,6 +32,7 @@ data class SetupSessionState(
     var pureBlackEnabled: Boolean = false,
     val completedSteps: MutableSet<SetupStep> = linkedSetOf(),
     var statusBarLocked: Boolean = false,
+    var bootHandoffPlayed: Boolean = false,
 )
 
 /**

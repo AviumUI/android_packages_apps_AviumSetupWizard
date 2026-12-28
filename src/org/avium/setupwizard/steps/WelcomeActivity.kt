@@ -16,12 +16,23 @@
 
 package org.avium.setupwizard.steps
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.util.Log
+import android.view.Gravity
 import android.view.View
+import android.view.animation.PathInterpolator
+import android.widget.FrameLayout
+import android.widget.ImageView
+import androidx.core.view.doOnPreDraw
 import com.google.android.material.button.MaterialButton
 import com.google.android.setupcompat.template.FooterButton
 import org.avium.setupwizard.R
@@ -29,29 +40,64 @@ import org.avium.setupwizard.core.BaseSetupActivity
 import org.avium.setupwizard.core.SetupFlowManager
 import org.avium.setupwizard.core.SetupStep
 import java.util.Locale
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * Step 1: Welcome screen for AviumSetupWizard.
- * Provides quick access to language selection, vision/accessibility settings,
- * emergency dialer (on telephony-capable devices), and the primary setup start action.
+ *
+ * On initial cold boot from [SetupEntryActivity], aligns the Avium luminous orb and wordmark
+ * directly onto the final frame geometry of Avium bootanimation (`part2/avium_part2_45.png`)
+ * and transitions smoothly into the Glif Expressive Welcome layout.
  */
 class WelcomeActivity : BaseSetupActivity() {
 
     override val currentStep: SetupStep = SetupStep.WELCOME
     override val layoutResId: Int = R.layout.activity_welcome
 
+    private lateinit var heroHalo: View
+    private lateinit var heroImage: ImageView
     private lateinit var languageButton: MaterialButton
     private lateinit var visionSettingsButton: MaterialButton
     private lateinit var emergencyCallButton: MaterialButton
+    private lateinit var utilityRow: View
+
+    private lateinit var bootHandoffOverlay: FrameLayout
+    private lateinit var bootHandoffBackdrop: View
+    private lateinit var bootHandoffOrb: ImageView
+    private lateinit var bootHandoffWordmark: ImageView
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var pendingHandoffRunnable: Runnable? = null
+    private var pendingBarRestoreRunnable: Runnable? = null
+    private var bootHandoffAnimator: AnimatorSet? = null
 
     override fun showBackButton(): Boolean = false
 
     override fun allowSystemBack(): Boolean = false
 
+    override fun baseThemeResId(): Int {
+        return if (!sessionState.bootHandoffPlayed &&
+            intent.getBooleanExtra(SetupFlowManager.EXTRA_BOOT_HANDOFF, false)
+        ) {
+            R.style.Theme_AviumSetup_WelcomeBoot
+        } else {
+            R.style.Theme_AviumSetup
+        }
+    }
+
     override fun onSetupViews(savedInstanceState: Bundle?) {
+        heroHalo = findViewById(R.id.welcome_hero_halo)
+        heroImage = findViewById(R.id.welcome_hero_image)
         languageButton = findViewById(R.id.btn_language_picker)
         visionSettingsButton = findViewById(R.id.btn_vision_settings)
         emergencyCallButton = findViewById(R.id.btn_emergency_call)
+        utilityRow = findViewById(R.id.welcome_utility_row)
+
+        bootHandoffOverlay = findViewById(R.id.boot_handoff_overlay)
+        bootHandoffBackdrop = findViewById(R.id.boot_handoff_backdrop)
+        bootHandoffOrb = findViewById(R.id.boot_handoff_orb)
+        bootHandoffWordmark = findViewById(R.id.boot_handoff_wordmark)
 
         refreshLanguageLabel()
         languageButton.setOnClickListener {
@@ -82,11 +128,270 @@ class WelcomeActivity : BaseSetupActivity() {
         ) {
             onNavigateNext()
         }
+
+        val shouldPlayHandoff = savedInstanceState == null &&
+            !sessionState.bootHandoffPlayed &&
+            intent.getBooleanExtra(SetupFlowManager.EXTRA_BOOT_HANDOFF, false) &&
+            areAnimationsEnabled()
+
+        if (shouldPlayHandoff) {
+            sessionState.bootHandoffPlayed = true
+            prepareAndScheduleBootHandoff()
+        } else {
+            sessionState.bootHandoffPlayed = true
+            finishBootHandoffImmediately()
+        }
     }
 
     override fun onResume() {
         super.onResume()
         refreshLanguageLabel()
+    }
+
+    override fun onDestroy() {
+        pendingHandoffRunnable?.let { mainHandler.removeCallbacks(it) }
+        pendingHandoffRunnable = null
+        pendingBarRestoreRunnable?.let { mainHandler.removeCallbacks(it) }
+        pendingBarRestoreRunnable = null
+        bootHandoffAnimator?.cancel()
+        bootHandoffAnimator = null
+        super.onDestroy()
+    }
+
+    private fun areAnimationsEnabled(): Boolean {
+        val scale = runCatching {
+            Settings.Global.getFloat(
+                contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            )
+        }.getOrDefault(1f)
+        return scale > 0f
+    }
+
+    private fun prepareAndScheduleBootHandoff() {
+        updateSystemBarAppearance(forceDarkBackdrop = true)
+
+        bootHandoffOverlay.visibility = View.VISIBLE
+        bootHandoffBackdrop.alpha = 1f
+        bootHandoffOrb.alpha = 1f
+        bootHandoffWordmark.alpha = 1f
+
+        val density = resources.displayMetrics.density
+        glifLayout.alpha = 0f
+        glifLayout.translationY = 20f * density
+        heroImage.alpha = 0f
+        heroHalo.alpha = 0f
+        languageButton.alpha = 0f
+        languageButton.translationY = 14f * density
+        utilityRow.alpha = 0f
+        utilityRow.translationY = 14f * density
+
+        bootHandoffOverlay.doOnPreDraw {
+            val screenW = bootHandoffOverlay.width.toFloat()
+            val screenH = bootHandoffOverlay.height.toFloat()
+            if (screenW <= 0f || screenH <= 0f || heroImage.width <= 0 || heroImage.height <= 0) {
+                finishBootHandoffImmediately()
+                return@doOnPreDraw
+            }
+
+            // Mirror vendor/avium/bootanimation/gen-bootanimation.sh exact frame geometry:
+            // boxW = min(screenW, screenH), boxH = boxW * 10 / 16, centered in screen.
+            val boxW = min(screenW, screenH)
+            val boxH = boxW * 10f / 16f
+            val boxLeft = (screenW - boxW) * 0.5f
+            val boxTop = (screenH - boxH) * 0.5f
+
+            val bootOrbSize = (boxW * BOOT_ORB_NORM_SIZE).roundToInt().coerceAtLeast(1)
+            val bootOrbCx = boxLeft + boxW * BOOT_ORB_NORM_CX
+            val bootOrbCy = boxTop + boxH * BOOT_ORB_NORM_CY
+            val bootOrbLeft = bootOrbCx - bootOrbSize * 0.5f
+            val bootOrbTop = bootOrbCy - bootOrbSize * 0.5f
+
+            bootHandoffOrb.layoutParams = FrameLayout.LayoutParams(
+                bootOrbSize,
+                bootOrbSize,
+                Gravity.TOP or Gravity.START,
+            )
+            bootHandoffOrb.x = bootOrbLeft
+            bootHandoffOrb.y = bootOrbTop
+            bootHandoffOrb.pivotX = bootOrbSize * 0.5f
+            bootHandoffOrb.pivotY = bootOrbSize * 0.5f
+
+            val wmW = (boxW * BOOT_WORDMARK_NORM_W).roundToInt().coerceAtLeast(1)
+            val wmH = (boxH * BOOT_WORDMARK_NORM_H).roundToInt().coerceAtLeast(1)
+            val wmCx = boxLeft + boxW * BOOT_WORDMARK_NORM_CX
+            val wmCy = boxTop + boxH * BOOT_WORDMARK_NORM_CY
+
+            bootHandoffWordmark.layoutParams = FrameLayout.LayoutParams(
+                wmW,
+                wmH,
+                Gravity.TOP or Gravity.START,
+            )
+            bootHandoffWordmark.x = wmCx - wmW * 0.5f
+            bootHandoffWordmark.y = wmCy - wmH * 0.5f
+
+            // Compute target hero orb center inside bootHandoffOverlay coordinates (undoing initial translationY).
+            val overlayLoc = IntArray(2)
+            val heroLoc = IntArray(2)
+            bootHandoffOverlay.getLocationInWindow(overlayLoc)
+            heroImage.getLocationInWindow(heroLoc)
+
+            val targetSize = heroImage.width.toFloat()
+            val targetCx = (heroLoc[0] - overlayLoc[0]) + targetSize * 0.5f
+            val targetCy = (heroLoc[1] - overlayLoc[1] - glifLayout.translationY) +
+                heroImage.height * 0.5f
+
+            val targetScale = (targetSize / bootOrbSize.toFloat()).coerceIn(0.25f, 4f)
+            val deltaX = targetCx - bootOrbCx
+            val deltaY = targetCy - bootOrbCy
+
+            val runnable = Runnable {
+                pendingHandoffRunnable = null
+                if (isFinishing || isDestroyed) return@Runnable
+                startBootHandoffChoreography(deltaX, deltaY, targetScale)
+            }
+            pendingHandoffRunnable = runnable
+            mainHandler.postDelayed(runnable, BOOT_HOLD_DELAY_MS)
+        }
+    }
+
+    private fun startBootHandoffChoreography(
+        orbDeltaX: Float,
+        orbDeltaY: Float,
+        orbTargetScale: Float,
+    ) {
+        val density = resources.displayMetrics.density
+        val emphasized = PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f)
+
+        val wordmarkFade = ObjectAnimator.ofFloat(bootHandoffWordmark, View.ALPHA, 1f, 0f).apply {
+            duration = 260L
+            interpolator = emphasized
+        }
+        val wordmarkLift = ObjectAnimator.ofFloat(
+            bootHandoffWordmark,
+            View.TRANSLATION_Y,
+            0f,
+            -18f * density,
+        ).apply {
+            duration = 280L
+            interpolator = emphasized
+        }
+
+        val orbMoveX = ObjectAnimator.ofFloat(bootHandoffOrb, View.TRANSLATION_X, 0f, orbDeltaX).apply {
+            startDelay = 40L
+            duration = 640L
+            interpolator = emphasized
+        }
+        val orbMoveY = ObjectAnimator.ofFloat(bootHandoffOrb, View.TRANSLATION_Y, 0f, orbDeltaY).apply {
+            startDelay = 40L
+            duration = 640L
+            interpolator = emphasized
+        }
+        val orbScaleX = ObjectAnimator.ofFloat(bootHandoffOrb, View.SCALE_X, 1f, orbTargetScale).apply {
+            startDelay = 40L
+            duration = 640L
+            interpolator = emphasized
+        }
+        val orbScaleY = ObjectAnimator.ofFloat(bootHandoffOrb, View.SCALE_Y, 1f, orbTargetScale).apply {
+            startDelay = 40L
+            duration = 640L
+            interpolator = emphasized
+        }
+
+        val backdropFade = ObjectAnimator.ofFloat(bootHandoffBackdrop, View.ALPHA, 1f, 0f).apply {
+            startDelay = 80L
+            duration = 460L
+            interpolator = emphasized
+        }
+
+        val layoutFade = ObjectAnimator.ofFloat(glifLayout, View.ALPHA, 0f, 1f).apply {
+            startDelay = 150L
+            duration = 480L
+            interpolator = emphasized
+        }
+        val layoutRise = ObjectAnimator.ofFloat(glifLayout, View.TRANSLATION_Y, 20f * density, 0f).apply {
+            startDelay = 150L
+            duration = 520L
+            interpolator = emphasized
+        }
+        val haloFade = ObjectAnimator.ofFloat(heroHalo, View.ALPHA, 0f, 1f).apply {
+            startDelay = 300L
+            duration = 420L
+            interpolator = emphasized
+        }
+        val langFade = ObjectAnimator.ofFloat(languageButton, View.ALPHA, 0f, 1f).apply {
+            startDelay = 240L
+            duration = 400L
+            interpolator = emphasized
+        }
+        val langRise = ObjectAnimator.ofFloat(languageButton, View.TRANSLATION_Y, 14f * density, 0f).apply {
+            startDelay = 240L
+            duration = 440L
+            interpolator = emphasized
+        }
+        val utilFade = ObjectAnimator.ofFloat(utilityRow, View.ALPHA, 0f, 1f).apply {
+            startDelay = 320L
+            duration = 400L
+            interpolator = emphasized
+        }
+        val utilRise = ObjectAnimator.ofFloat(utilityRow, View.TRANSLATION_Y, 14f * density, 0f).apply {
+            startDelay = 320L
+            duration = 440L
+            interpolator = emphasized
+        }
+
+        val barRestore = Runnable {
+            pendingBarRestoreRunnable = null
+            if (!isFinishing && !isDestroyed) {
+                updateSystemBarAppearance(forceDarkBackdrop = false)
+            }
+        }
+        pendingBarRestoreRunnable = barRestore
+        mainHandler.postDelayed(barRestore, 260L)
+
+        bootHandoffAnimator = AnimatorSet().apply {
+            playTogether(
+                wordmarkFade,
+                wordmarkLift,
+                orbMoveX,
+                orbMoveY,
+                orbScaleX,
+                orbScaleY,
+                backdropFade,
+                layoutFade,
+                layoutRise,
+                haloFade,
+                langFade,
+                langRise,
+                utilFade,
+                utilRise,
+            )
+            addListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    finishBootHandoffImmediately()
+                }
+
+                override fun onAnimationCancel(animation: Animator) {
+                    finishBootHandoffImmediately()
+                }
+            })
+            start()
+        }
+    }
+
+    private fun finishBootHandoffImmediately() {
+        bootHandoffAnimator = null
+        updateSystemBarAppearance(forceDarkBackdrop = false)
+        glifLayout.alpha = 1f
+        glifLayout.translationY = 0f
+        heroImage.alpha = 1f
+        heroHalo.alpha = 1f
+        languageButton.alpha = 1f
+        languageButton.translationY = 0f
+        utilityRow.alpha = 1f
+        utilityRow.translationY = 0f
+        bootHandoffOverlay.visibility = View.GONE
     }
 
     private fun refreshLanguageLabel() {
@@ -146,5 +451,15 @@ class WelcomeActivity : BaseSetupActivity() {
         private const val ACTION_ACCESSIBILITY_SETTINGS_FOR_SUW =
             "android.settings.ACCESSIBILITY_SETTINGS_FOR_SUW"
         private const val ACTION_EMERGENCY_DIAL = "com.android.phone.EmergencyDialer.DIAL"
+
+        // Exact normalized coordinates measured from bootanimation part2/avium_part2_45.png (2560x1600)
+        private const val BOOT_ORB_NORM_CX = 0.4957f
+        private const val BOOT_ORB_NORM_CY = 0.3206f
+        private const val BOOT_ORB_NORM_SIZE = 0.2355f
+        private const val BOOT_WORDMARK_NORM_CX = 0.4953f
+        private const val BOOT_WORDMARK_NORM_CY = 0.6213f
+        private const val BOOT_WORDMARK_NORM_W = 0.3676f
+        private const val BOOT_WORDMARK_NORM_H = 0.1156f
+        private const val BOOT_HOLD_DELAY_MS = 140L
     }
 }

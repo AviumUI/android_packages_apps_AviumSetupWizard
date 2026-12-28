@@ -24,6 +24,18 @@
         <item name="android:windowActivityTransitions">true</item>
     </style>
 
+    <!-- Pure-black no-animation trampoline theme for SetupEntryActivity so bootanimation hands off cleanly -->
+    <style name="Theme.AviumSetup.BootTrampoline" parent="Theme.AviumSetup">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+
+    <!-- Cold-boot Welcome theme: pure black starting window prevents white flash after bootanimation -->
+    <style name="Theme.AviumSetup.WelcomeBoot" parent="Theme.AviumSetup">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
     <!-- Pure Black OLED variant active when user selects Pure Black in Dark Mode -->
     <style name="Theme.AviumSetup.PureBlack" parent="Theme.AviumSetup">
         <item name="android:windowBackground">@color/avium_pure_black_bg</item>

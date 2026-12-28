@@ -40,6 +40,7 @@ enum class SetupStep(val activityClassName: String) {
     BIOMETRICS_LOCK("org.avium.setupwizard.steps.BiometricsLockActivity"),
     APPEARANCE("org.avium.setupwizard.steps.AppearanceActivity"),
     NAVIGATION("org.avium.setupwizard.steps.NavigationActivity"),
+    AVIUM_FEATURES("org.avium.setupwizard.steps.AviumFeaturesActivity"),
     FINISH("org.avium.setupwizard.steps.FinishActivity");
 
     /**
@@ -65,6 +66,7 @@ enum class SetupStep(val activityClassName: String) {
         BIOMETRICS_LOCK -> isBiometricsOrLockSupported(context)
         APPEARANCE -> true
         NAVIGATION -> isNavigationChoiceSupported(context)
+        AVIUM_FEATURES -> true
         FINISH -> true
     }
 

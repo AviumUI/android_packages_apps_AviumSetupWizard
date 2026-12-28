@@ -14,74 +14,130 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 -->
-<com.google.android.setupdesign.GlifLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/setup_wizard_layout"
+    android:id="@+id/welcome_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    app:sucHeaderText="@string/welcome_title"
-    app:sudDescriptionText="@string/welcome_subtitle">
+    android:background="?android:attr/colorBackground">
 
-    <LinearLayout
+    <com.google.android.setupdesign.GlifLayout
+        android:id="@+id/setup_wizard_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingTop="@dimen/avium_space_md"
-        android:paddingBottom="@dimen/avium_space_lg">
-
-        <ImageView
-            android:id="@+id/welcome_hero_image"
-            android:layout_width="@dimen/avium_hero_illustration_size"
-            android:layout_height="@dimen/avium_hero_illustration_size"
-            android:layout_marginTop="@dimen/avium_space_sm"
-            android:layout_marginBottom="@dimen/avium_space_xxl"
-            android:contentDescription="@string/cd_avium_logo"
-            android:scaleType="fitCenter"
-            android:src="@drawable/illustration_welcome_hero" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_language_picker"
-            style="@style/Widget.AviumSetup.PillButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="220dp"
-            android:text="@string/welcome_language_button"
-            app:icon="@drawable/ic_language"
-            app:iconGravity="textStart"
-            app:iconPadding="@dimen/avium_space_md" />
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+        app:sucHeaderText="@string/welcome_title"
+        app:sudDescriptionText="@string/welcome_subtitle">
 
         <LinearLayout
+            android:id="@+id/welcome_content_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/avium_space_xxl"
-            android:gravity="center"
-            android:orientation="horizontal">
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/avium_space_md"
+            android:paddingBottom="@dimen/avium_space_lg">
+
+            <FrameLayout
+                android:id="@+id/welcome_hero_container"
+                android:layout_width="196dp"
+                android:layout_height="196dp"
+                android:layout_marginTop="@dimen/avium_space_sm"
+                android:layout_marginBottom="@dimen/avium_space_xl"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <View
+                    android:id="@+id/welcome_hero_halo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_avium_hero_halo" />
+
+                <ImageView
+                    android:id="@+id/welcome_hero_image"
+                    android:layout_width="124dp"
+                    android:layout_height="124dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/cd_avium_logo"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/avium_boot_orb" />
+            </FrameLayout>
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_vision_settings"
-                style="@style/Widget.AviumSetup.OutlinedPillButton"
+                android:id="@+id/btn_language_picker"
+                style="@style/Widget.AviumSetup.PillButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/avium_space_md"
-                android:text="@string/welcome_vision_settings"
-                app:icon="@drawable/ic_accessibility"
-                app:iconGravity="textStart" />
+                android:minWidth="220dp"
+                android:text="@string/welcome_language_button"
+                app:icon="@drawable/ic_language"
+                app:iconGravity="textStart"
+                app:iconPadding="@dimen/avium_space_md" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_emergency_call"
-                style="@style/Widget.AviumSetup.OutlinedPillButton"
-                android:layout_width="wrap_content"
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/welcome_utility_row"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/welcome_emergency_call"
-                app:icon="@drawable/ic_emergency"
-                app:iconGravity="textStart" />
+                android:layout_marginTop="@dimen/avium_space_xxl"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_vision_settings"
+                    style="@style/Widget.AviumSetup.OutlinedPillButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/avium_space_md"
+                    android:text="@string/welcome_vision_settings"
+                    app:icon="@drawable/ic_accessibility"
+                    app:iconGravity="textStart" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_emergency_call"
+                    style="@style/Widget.AviumSetup.OutlinedPillButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/welcome_emergency_call"
+                    app:icon="@drawable/ic_emergency"
+                    app:iconGravity="textStart" />
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
-</com.google.android.setupdesign.GlifLayout>
+    </com.google.android.setupdesign.GlifLayout>
+
+    <!-- Fullscreen pixel-aligned handoff layer matching bootanimation part2/avium_part2_45.png -->
+    <FrameLayout
+        android:id="@+id/boot_handoff_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/boot_handoff_backdrop"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/black" />
+
+        <ImageView
+            android:id="@+id/boot_handoff_orb"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/avium_boot_orb" />
+
+        <ImageView
+            android:id="@+id/boot_handoff_wordmark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/avium_boot_wordmark" />
+    </FrameLayout>
+</FrameLayout>

@@ -29,16 +29,45 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="@dimen/avium_space_lg"
+        android:paddingTop="@dimen/avium_space_md"
         android:paddingBottom="@dimen/avium_space_lg">
 
-        <ImageView
-            android:id="@+id/finish_hero_image"
-            android:layout_width="@dimen/avium_finish_illustration_size"
-            android:layout_height="@dimen/avium_finish_illustration_size"
-            android:layout_marginBottom="@dimen/avium_space_xxl"
-            android:contentDescription="@string/cd_setup_complete"
-            android:src="@drawable/illustration_finish_hero" />
+        <FrameLayout
+            android:layout_width="184dp"
+            android:layout_height="184dp"
+            android:layout_marginBottom="@dimen/avium_space_xl">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_avium_hero_halo" />
+
+            <ImageView
+                android:id="@+id/finish_hero_image"
+                android:layout_width="116dp"
+                android:layout_height="116dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_setup_complete"
+                android:scaleType="fitCenter"
+                android:src="@drawable/avium_boot_orb" />
+
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="28dp"
+                android:layout_marginBottom="28dp"
+                android:background="@drawable/bg_finish_check_badge">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_check_circle"
+                    app:tint="@android:color/white" />
+            </FrameLayout>
+        </FrameLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/finish_summary_card"

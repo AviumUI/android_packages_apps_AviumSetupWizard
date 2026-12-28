@@ -209,13 +209,24 @@ abstract class BaseSetupActivity : AppCompatActivity() {
         footerBarMixin?.secondaryButton?.isEnabled = enabled
     }
 
+    protected open fun baseThemeResId(): Int = R.style.Theme_AviumSetup
+
+    protected fun updateSystemBarAppearance(forceDarkBackdrop: Boolean = false) {
+        val isNight = forceDarkBackdrop ||
+            (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+        insetsController.isAppearanceLightStatusBars = !isNight
+        insetsController.isAppearanceLightNavigationBars = !isNight
+    }
+
     private fun applyAviumTheme() {
         val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
         if (sessionState.pureBlackEnabled && isNight) {
             setTheme(R.style.Theme_AviumSetup_PureBlack)
         } else {
-            setTheme(R.style.Theme_AviumSetup)
+            setTheme(baseThemeResId())
         }
     }
 
@@ -223,11 +234,7 @@ abstract class BaseSetupActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
-        val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
-        val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-        insetsController.isAppearanceLightStatusBars = !isNight
-        insetsController.isAppearanceLightNavigationBars = !isNight
+        updateSystemBarAppearance(forceDarkBackdrop = false)
         SystemBarHelper.setBackButtonVisible(window, showBackButton())
     }
 
