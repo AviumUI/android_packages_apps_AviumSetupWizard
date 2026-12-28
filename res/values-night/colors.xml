@@ -1,29 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Copyright (C) 2026 The AviumUI Project
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
 <resources>
-    <color name="avium_brand_primary">#7AAEFF</color>
+    <!-- Authentic AviumUI Glif Expressive Dark tokens (matched 1:1 to preview) -->
+    <color name="suw_bg">#111419</color>
+    <color name="suw_surface">#1A1E26</color>
+    <color name="suw_container">#222833</color>
+    <color name="suw_container_high">#2B3342</color>
+    <color name="suw_on_surface">#E9EEF6</color>
+    <color name="suw_on_variant">#9AA6B8</color>
+    <color name="suw_primary">#8AB8FF</color>
+    <color name="suw_on_primary">#002B6C</color>
+    <color name="suw_primary_container">#153A75</color>
+    <color name="suw_on_primary_container">#D6E6FF</color>
+    <color name="suw_outline">#1FE9EEF6</color>
+
+    <color name="avium_brand_primary">#8AB8FF</color>
     <color name="avium_brand_secondary">#5292FA</color>
-    <color name="avium_brand_container">#143466</color>
-    <color name="avium_brand_on_container">#DCE8FF</color>
+    <color name="avium_brand_container">#153A75</color>
+    <color name="avium_brand_on_container">#D6E6FF</color>
     <color name="avium_brand_soft_halo">#182438</color>
 
     <color name="preview_nav_surface">#1A1F28</color>
     <color name="preview_nav_card">#252B37</color>
     <color name="preview_nav_bar">#12161D</color>
-    <color name="preview_nav_pill">#7AAEFF</color>
+    <color name="preview_nav_pill">#8AB8FF</color>
     <color name="preview_nav_gesture_trail">#4D88EB</color>
 </resources>

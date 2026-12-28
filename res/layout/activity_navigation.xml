@@ -1,182 +1,243 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Copyright (C) 2026 The AviumUI Project
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
-<com.google.android.setupdesign.GlifLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/setup_wizard_layout"
+    android:id="@+id/navigation_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:icon="@drawable/ic_navigation"
-    app:sucHeaderText="@string/navigation_title"
-    app:sudDescriptionText="@string/navigation_subtitle">
+    android:background="?attr/suwBg"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <include layout="@layout/include_suw_header" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingTop="@dimen/avium_space_md"
-        android:paddingBottom="@dimen/avium_space_lg">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
-        <!-- Gesture navigation card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_nav_gesture"
-            style="@style/Widget.AviumSetup.SelectableCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/avium_space_lg">
-
-                <ImageView
-                    android:layout_width="@dimen/avium_nav_preview_width"
-                    android:layout_height="@dimen/avium_nav_preview_height"
-                    android:contentDescription="@string/navigation_gesture_title"
-                    android:src="@drawable/preview_nav_gesture" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/avium_space_lg"
-                    android:layout_marginEnd="@dimen/avium_space_sm"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/navigation_gesture_title"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/avium_space_xs"
-                        android:text="@string/navigation_gesture_summary"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
-                </LinearLayout>
-
-                <RadioButton
-                    android:id="@+id/radio_nav_gesture"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:clickable="false"
-                    android:focusable="false" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- 3-Button navigation card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_nav_three_button"
-            style="@style/Widget.AviumSetup.SelectableCard"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/avium_space_md">
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp">
 
+            <!-- Animated Preview Stage (matched to preview) -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
+                android:layout_height="200dp"
+                android:background="@drawable/bg_nav_stage"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:padding="@dimen/avium_space_lg">
+                android:padding="18dp">
 
-                <ImageView
-                    android:layout_width="@dimen/avium_nav_preview_width"
-                    android:layout_height="@dimen/avium_nav_preview_height"
-                    android:contentDescription="@string/navigation_three_button_title"
-                    android:src="@drawable/preview_nav_three_button" />
-
+                <!-- Mini Animated Phone Frame -->
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/avium_space_lg"
-                    android:layout_marginEnd="@dimen/avium_space_sm"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:layout_width="106dp"
+                    android:layout_height="158dp"
+                    android:background="@drawable/bg_nav_phone_frame"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:padding="10dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/navigation_three_button_title"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/avium_space_xs"
-                        android:text="@string/navigation_three_button_summary"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
+                        <View
+                            android:id="@+id/nav_preview_app_card"
+                            android:layout_width="match_parent"
+                            android:layout_height="88dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_nav_phone_card" />
+                    </FrameLayout>
+
+                    <!-- Gesture bar preview -->
+                    <FrameLayout
+                        android:id="@+id/nav_preview_gesture_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp">
+
+                        <View
+                            android:id="@+id/nav_preview_gesture_pill"
+                            android:layout_width="42dp"
+                            android:layout_height="4dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_nav_gesture_pill" />
+                    </FrameLayout>
+
+                    <!-- 3-button bar preview -->
+                    <LinearLayout
+                        android:id="@+id/nav_preview_three_bar"
+                        android:layout_width="match_parent"
+                        android:layout_height="22dp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="◁"
+                            android:textColor="?attr/suwPrimary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="○"
+                            android:textColor="?attr/suwPrimary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="▢"
+                            android:textColor="?attr/suwPrimary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <RadioButton
-                    android:id="@+id/radio_nav_three_button"
+                <TextView
+                    android:id="@+id/nav_preview_caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:layout_marginStart="24dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/navigation_gesture_short"
+                    android:textColor="?attr/suwOnSurface"
+                    android:textSize="20sp" />
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
 
-        <!-- Gesture pill bar visibility toggle -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_nav_hint"
-            style="@style/Widget.AviumSetup.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/avium_space_lg"
-            android:clickable="true"
-            android:focusable="true">
-
-            <LinearLayout
+            <!-- MD3E Segmented Option Cards (24dp outer / 6dp inner / 3dp gap) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_nav_gesture"
+                style="@style/Widget.AviumSetup.SegCard.Top"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/avium_card_padding">
+                android:layout_marginTop="20dp"
+                android:clickable="true"
+                android:focusable="true">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/avium_space_md"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="20dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/label_nav_gesture"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/navigation_hint_title"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/navigation_gesture_short"
+                        android:textColor="?attr/suwOnSurface"
+                        android:textSize="18sp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/navigation_hint_summary"
-                        android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
+                    <FrameLayout
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_radio_ring">
+
+                        <View
+                            android:id="@+id/dot_nav_gesture"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_radio_dot" />
+                    </FrameLayout>
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switch_nav_hint"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-    </LinearLayout>
-</com.google.android.setupdesign.GlifLayout>
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_nav_three_button"
+                style="@style/Widget.AviumSetup.SegCard.Mid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="20dp">
+
+                    <TextView
+                        android:id="@+id/label_nav_three"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/navigation_three_short"
+                        android:textColor="?attr/suwOnSurface"
+                        android:textSize="18sp" />
+
+                    <FrameLayout
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_radio_ring">
+
+                        <View
+                            android:id="@+id/dot_nav_three"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_radio_dot" />
+                    </FrameLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_nav_hint"
+                style="@style/Widget.AviumSetup.SegCard.Bot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="18dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/navigation_hint_short"
+                        android:textColor="?attr/suwOnSurface"
+                        android:textSize="18sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_nav_hint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/include_suw_footer" />
+</LinearLayout>
