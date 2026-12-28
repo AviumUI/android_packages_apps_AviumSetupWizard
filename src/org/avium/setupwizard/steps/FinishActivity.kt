@@ -16,32 +16,142 @@
 
 package org.avium.setupwizard.steps
 
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
+import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.os.Bundle
-import com.google.android.setupcompat.template.FooterButton
+import android.provider.Settings
+import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
+import android.widget.ImageView
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import org.avium.setupwizard.R
 import org.avium.setupwizard.core.BaseSetupActivity
 import org.avium.setupwizard.core.SetupStep
 import org.avium.setupwizard.core.SystemProvisioningHelper
 
 /**
- * Step 10: Final completion screen that commits system provisioning and launches Home.
+ * Step 11: Celebration Finish screen matched 1:1 to the AviumUI 17.2 design.
  */
 class FinishActivity : BaseSetupActivity() {
 
     override val currentStep: SetupStep = SetupStep.FINISH
     override val layoutResId: Int = R.layout.activity_finish
 
+    private lateinit var heroImage: ImageView
     private var isCompleting: Boolean = false
+    private var orbFloatAnimator: ObjectAnimator? = null
 
     override fun showBackButton(): Boolean = false
 
     override fun allowSystemBack(): Boolean = false
 
     override fun onSetupViews(savedInstanceState: Bundle?) {
-        setPrimaryButton(R.string.action_start, FooterButton.ButtonType.DONE) {
-            completeSetup()
+        val root = findViewById<View>(R.id.finish_root)
+        val footer = findViewById<View>(R.id.suw_footer_bar)
+        applyEdgeToEdgeInsets(root, footer)
+
+        heroImage = findViewById(R.id.finish_hero_image)
+        populateSummaryChips(findViewById(R.id.finish_summary_chips))
+
+        setupExpressiveFooter(
+            primaryTextRes = R.string.action_enter_home,
+            onPrimaryClick = { completeSetup() },
+        )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val delta = -6f * resources.displayMetrics.density
+        if (orbFloatAnimator?.isRunning != true) {
+            orbFloatAnimator = ObjectAnimator.ofFloat(heroImage, View.TRANSLATION_Y, 0f, delta).apply {
+                duration = 2300L
+                repeatCount = ValueAnimator.INFINITE
+                repeatMode = ValueAnimator.REVERSE
+                interpolator = AccelerateDecelerateInterpolator()
+                start()
+            }
         }
-        clearSecondaryButton()
+    }
+
+    override fun onPause() {
+        orbFloatAnimator?.cancel()
+        orbFloatAnimator = null
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        orbFloatAnimator?.cancel()
+        orbFloatAnimator = null
+        super.onDestroy()
+    }
+
+    private fun populateSummaryChips(chipGroup: ChipGroup) {
+        chipGroup.removeAllViews()
+        val labels = mutableListOf<String>()
+
+        val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        val themeRes = when {
+            isNight && sessionState.pureBlackEnabled -> R.string.appearance_pure_black_title
+            isNight -> R.string.appearance_dark_title
+            else -> R.string.appearance_light_title
+        }
+        labels.add(getString(themeRes))
+
+        val navLabel = when (sessionState.pendingNavOverlayPkg) {
+            SetupStep.NAV_OVERLAY_THREE_BUTTON -> getString(R.string.navigation_three_button_title)
+            else -> if (sessionState.pendingNavHintVisible == false) {
+                getString(R.string.finish_chip_gesture_no_hint)
+            } else {
+                getString(R.string.navigation_gesture_title)
+            }
+        }
+        labels.add(navLabel)
+
+        val maxHz = sessionState.maxRefreshRateHz
+        if (maxHz >= 75) {
+            labels.add(
+                if (sessionState.lockRefreshRate) {
+                    getString(R.string.features_rr_badge_high, maxHz)
+                } else {
+                    getString(R.string.features_rr_badge_auto, maxHz)
+                },
+            )
+        }
+
+        val islandEnabled = Settings.Secure.getInt(
+            contentResolver,
+            "avium_dynamic_island_enabled",
+            1,
+        ) == 1
+        if (islandEnabled) {
+            labels.add(getString(R.string.features_island_title))
+        }
+
+        val bgColor = resolveThemeColor(R.attr.suwContainer)
+        val textColor = resolveThemeColor(R.attr.suwOnSurface)
+        val density = resources.displayMetrics.density
+
+        for (label in labels) {
+            val chip = Chip(this).apply {
+                text = label
+                isClickable = false
+                isFocusable = false
+                isCheckable = false
+                chipBackgroundColor = ColorStateList.valueOf(bgColor)
+                setTextColor(textColor)
+                chipStrokeWidth = 0f
+                chipCornerRadius = 999f
+                textSize = 14f
+                chipStartPadding = 12f * density
+                chipEndPadding = 12f * density
+                setEnsureMinTouchTargetSize(false)
+            }
+            chipGroup.addView(chip)
+        }
     }
 
     private fun completeSetup() {

@@ -144,12 +144,19 @@ object SystemProvisioningHelper {
      * Checks whether an overlay package (such as gestural or 3-button navbar) is installed.
      */
     fun isOverlayPackageInstalled(context: Context, packageName: String): Boolean {
-        return runCatching {
+        val pmFound = runCatching {
             context.packageManager.getPackageInfo(
                 packageName,
                 PackageManager.PackageInfoFlags.of(0),
             )
             true
+        }.getOrDefault(false)
+        if (pmFound) return true
+        return runCatching {
+            val om = IOverlayManager.Stub.asInterface(
+                ServiceManager.getService(Context.OVERLAY_SERVICE),
+            )
+            om?.getOverlayInfo(packageName, UserHandle.myUserId()) != null
         }.getOrDefault(false)
     }
 

@@ -140,4 +140,41 @@
     <string name="cd_security_lock">螢幕鎖定</string>
     <string name="cd_fingerprint">生物辨識</string>
     <string name="cd_setup_complete">設定完成</string>
+
+    <!-- Avium 特色與系統設定引導 -->
+    <string name="features_title">個人化您的 AviumUI</string>
+    <string name="features_subtitle">進入系統前，快速調整常用 Avium 特色功能與顯示隱私設定。</string>
+    <string name="features_section_experience">Avium 特色體驗</string>
+    <string name="features_island_title">靈動島</string>
+    <string name="features_island_summary">於頂部膠囊即時顯示音樂、計時與通知動態</string>
+    <string name="features_lyric_title">狀態列歌詞</string>
+    <string name="features_lyric_summary">播放音樂時於狀態列同步顯示即時歌詞</string>
+    <string name="features_colored_icons_title">狀態列彩色圖示</string>
+    <string name="features_colored_icons_summary">通知圖示保留應用程式原本的彩色樣式</string>
+    <string name="features_section_display">顯示與觸控最佳化</string>
+    <string name="features_smooth_display_title">高更新率流暢顯示</string>
+    <string name="features_smooth_display_summary">啟用高更新率以獲得更滑順的捲動與動畫</string>
+    <string name="features_smooth_display_summary_hz">自動提升至最高 %1$d Hz 更新率，操作更流暢</string>
+    <string name="features_adaptive_brightness_title">自動調整亮度</string>
+    <string name="features_adaptive_brightness_summary">依據環境光線自動調整螢幕亮度</string>
+    <string name="features_mistouch_title">口袋防誤觸</string>
+    <string name="features_mistouch_summary">手機置於口袋或包內時自動防止誤觸</string>
+    <string name="features_section_privacy">隱私強化保護</string>
+    <string name="features_privacy_guard_title">應用程式跳轉與剪貼簿管控</string>
+    <string name="features_privacy_guard_summary">當應用程式嘗試自動跳轉或讀取剪貼簿時主動提示</string>
+
+    <!-- 改版精簡 Expressive 文案 -->
+    <string name="welcome_title_expressive">歡迎使用\nAviumUI</string>
+    <string name="action_start_short">開始</string>
+    <string name="action_keep_defaults">保持預設</string>
+    <string name="action_enter_home">進入桌面</string>
+    <string name="navigation_gesture_short">全螢幕手勢</string>
+    <string name="navigation_three_short">經典三鍵</string>
+    <string name="features_refresh_rate_title">螢幕更新率</string>
+    <string name="features_rr_auto">動態自適應</string>
+    <string name="features_rr_high">固定高刷</string>
+    <string name="features_rr_badge_auto">動態 %1$d Hz</string>
+    <string name="features_rr_badge_high">鎖定 %1$d Hz</string>
+    <string name="finish_badge_done">設定已完成</string>
+    <string name="finish_chip_gesture_no_hint">手勢 · 隱藏小白條</string>
 </resources>
