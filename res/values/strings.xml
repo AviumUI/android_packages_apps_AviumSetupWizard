@@ -140,4 +140,41 @@
     <string name="cd_security_lock">Screen lock</string>
     <string name="cd_fingerprint">Biometrics</string>
     <string name="cd_setup_complete">Setup complete</string>
+
+    <!-- Avium features & system settings onboarding -->
+    <string name="features_title">Personalize AviumUI</string>
+    <string name="features_subtitle">Fine-tune key Avium features and system settings before you begin.</string>
+    <string name="features_section_experience">Avium experience</string>
+    <string name="features_island_title">Avium Island</string>
+    <string name="features_island_summary">Show live music, timers, and alerts in an interactive top capsule</string>
+    <string name="features_lyric_title">Status bar lyrics</string>
+    <string name="features_lyric_summary">Display synced lyrics in the status bar during playback</string>
+    <string name="features_colored_icons_title">Colored status bar icons</string>
+    <string name="features_colored_icons_summary">Use original app colors for notification icons</string>
+    <string name="features_section_display">Display &amp; comfort</string>
+    <string name="features_smooth_display_title">Smooth Display</string>
+    <string name="features_smooth_display_summary">Use high refresh rate for smoother scrolling and animations</string>
+    <string name="features_smooth_display_summary_hz">Automatically raise refresh rate up to %1$d Hz for smoother visuals</string>
+    <string name="features_adaptive_brightness_title">Adaptive brightness</string>
+    <string name="features_adaptive_brightness_summary">Automatically adjust screen brightness to ambient light</string>
+    <string name="features_mistouch_title">Pocket mistouch prevention</string>
+    <string name="features_mistouch_summary">Prevent accidental touches while your phone is in a pocket or bag</string>
+    <string name="features_section_privacy">Privacy guard</string>
+    <string name="features_privacy_guard_title">Privacy guard</string>
+    <string name="features_privacy_guard_summary">Prompt before apps silently jump to other apps or read your clipboard</string>
+
+    <!-- Redesigned Expressive concise strings -->
+    <string name="welcome_title_expressive">Welcome to\nAviumUI</string>
+    <string name="action_start_short">Start</string>
+    <string name="action_keep_defaults">Defaults</string>
+    <string name="action_enter_home">Start</string>
+    <string name="navigation_gesture_short">Gestures</string>
+    <string name="navigation_three_short">3-button</string>
+    <string name="features_refresh_rate_title">Refresh rate</string>
+    <string name="features_rr_auto">Adaptive</string>
+    <string name="features_rr_high">Locked high</string>
+    <string name="features_rr_badge_auto">Adaptive %1$d Hz</string>
+    <string name="features_rr_badge_high">Locked %1$d Hz</string>
+    <string name="finish_badge_done">Setup complete</string>
+    <string name="finish_chip_gesture_no_hint">Gestures · No pill</string>
 </resources>

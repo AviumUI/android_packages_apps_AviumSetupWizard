@@ -41,6 +41,12 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
+    <queries>
+        <package android:name="com.android.internal.systemui.navbar.gestural" />
+        <package android:name="com.android.internal.systemui.navbar.threebutton" />
+        <package android:name="com.android.internal.systemui.navbar.twobutton" />
+    </queries>
+
     <application
         android:name=".core.AviumSetupApp"
         android:allowBackup="false"
@@ -63,7 +69,7 @@
             android:exported="true"
             android:immersive="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.AviumSetup">
+            android:theme="@style/Theme.AviumSetup.BootTrampoline">
             <intent-filter android:priority="8">
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
@@ -80,7 +86,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:immersive="true"
-            android:theme="@style/Theme.AviumSetup" />
+            android:theme="@style/Theme.AviumSetup.WelcomeBoot" />
 
         <!-- Sub-step: Locale Picker (recreates cleanly on locale change) -->
         <activity
@@ -172,7 +178,17 @@
             android:immersive="true"
             android:theme="@style/Theme.AviumSetup" />
 
-        <!-- Step 10: Finish -->
+        <!-- Step 10: Avium Experience & System Settings Guide -->
+        <activity
+            android:name=".steps.AviumFeaturesActivity"
+            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:directBootAware="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:immersive="true"
+            android:theme="@style/Theme.AviumSetup" />
+
+        <!-- Step 11: Finish -->
         <activity
             android:name=".steps.FinishActivity"
             android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"

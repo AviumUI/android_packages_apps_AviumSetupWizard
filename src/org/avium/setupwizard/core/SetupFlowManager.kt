@@ -32,6 +32,7 @@ import org.avium.setupwizard.R
 object SetupFlowManager {
 
     const val EXTRA_STEP_NAME = "org.avium.setupwizard.EXTRA_STEP_NAME"
+    const val EXTRA_BOOT_HANDOFF = "org.avium.setupwizard.EXTRA_BOOT_HANDOFF"
 
     private val RESTORE_CANDIDATE_ACTIONS = listOf(
         "com.stevesoltys.seedvault.RESTORE_BACKUP",
