@@ -1,19 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Copyright (C) 2026 The AviumUI Project
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
 <resources>
     <!-- Primary Avium Setup Wizard theme built on Android 17 Glif Expressive DayNight -->
     <style name="Theme.AviumSetup" parent="SudThemeGlifExpressive.DayNight">
@@ -22,68 +7,198 @@
         <item name="android:enforceNavigationBarContrast">false</item>
         <item name="android:enforceStatusBarContrast">false</item>
         <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowBackground">@color/suw_bg</item>
+        <item name="android:colorBackground">@color/suw_bg</item>
+        <item name="colorPrimary">@color/suw_primary</item>
+        <item name="colorOnPrimary">@color/suw_on_primary</item>
+        <item name="colorPrimaryContainer">@color/suw_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/suw_on_primary_container</item>
+        <item name="colorSurface">@color/suw_bg</item>
+        <item name="colorSurfaceContainerLow">@color/suw_surface</item>
+        <item name="colorSurfaceContainer">@color/suw_container</item>
+        <item name="colorSurfaceContainerHigh">@color/suw_container_high</item>
+        <item name="colorOnSurface">@color/suw_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/suw_on_variant</item>
+        <item name="colorOutlineVariant">@color/suw_outline</item>
+
+        <item name="suwBg">@color/suw_bg</item>
+        <item name="suwSurface">@color/suw_surface</item>
+        <item name="suwContainer">@color/suw_container</item>
+        <item name="suwContainerHigh">@color/suw_container_high</item>
+        <item name="suwOnSurface">@color/suw_on_surface</item>
+        <item name="suwOnVariant">@color/suw_on_variant</item>
+        <item name="suwPrimary">@color/suw_primary</item>
+        <item name="suwOnPrimary">@color/suw_on_primary</item>
+        <item name="suwPrimaryContainer">@color/suw_primary_container</item>
+        <item name="suwOnPrimaryContainer">@color/suw_on_primary_container</item>
+        <item name="suwOutline">@color/suw_outline</item>
+    </style>
+
+    <!-- Pure-black no-animation trampoline theme for SetupEntryActivity -->
+    <style name="Theme.AviumSetup.BootTrampoline" parent="Theme.AviumSetup">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+
+    <!-- Cold-boot Welcome theme: pure black starting window prevents white flash after bootanimation -->
+    <style name="Theme.AviumSetup.WelcomeBoot" parent="Theme.AviumSetup">
+        <item name="android:windowBackground">@android:color/black</item>
     </style>
 
     <!-- Pure Black OLED variant active when user selects Pure Black in Dark Mode -->
     <style name="Theme.AviumSetup.PureBlack" parent="Theme.AviumSetup">
-        <item name="android:windowBackground">@color/avium_pure_black_bg</item>
-        <item name="android:colorBackground">@color/avium_pure_black_bg</item>
-        <item name="colorSurface">@color/avium_pure_black_bg</item>
-        <item name="colorSurfaceContainerLowest">@color/avium_pure_black_bg</item>
-        <item name="colorSurfaceContainerLow">@color/avium_pure_black_card</item>
-        <item name="colorSurfaceContainer">@color/avium_pure_black_card</item>
-        <item name="colorOutlineVariant">@color/avium_pure_black_outline</item>
+        <item name="android:windowBackground">@color/suw_black_bg</item>
+        <item name="android:colorBackground">@color/suw_black_bg</item>
+        <item name="colorPrimary">@color/suw_black_primary</item>
+        <item name="colorOnPrimary">@color/suw_black_on_primary</item>
+        <item name="colorPrimaryContainer">@color/suw_black_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/suw_black_on_primary_container</item>
+        <item name="colorSurface">@color/suw_black_bg</item>
+        <item name="colorSurfaceContainerLowest">@color/suw_black_bg</item>
+        <item name="colorSurfaceContainerLow">@color/suw_black_surface</item>
+        <item name="colorSurfaceContainer">@color/suw_black_container</item>
+        <item name="colorSurfaceContainerHigh">@color/suw_black_container_high</item>
+        <item name="colorOnSurface">@color/suw_black_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/suw_black_on_variant</item>
+        <item name="colorOutlineVariant">@color/suw_black_outline</item>
+
+        <item name="suwBg">@color/suw_black_bg</item>
+        <item name="suwSurface">@color/suw_black_surface</item>
+        <item name="suwContainer">@color/suw_black_container</item>
+        <item name="suwContainerHigh">@color/suw_black_container_high</item>
+        <item name="suwOnSurface">@color/suw_black_on_surface</item>
+        <item name="suwOnVariant">@color/suw_black_on_variant</item>
+        <item name="suwPrimary">@color/suw_black_primary</item>
+        <item name="suwOnPrimary">@color/suw_black_on_primary</item>
+        <item name="suwPrimaryContainer">@color/suw_black_primary_container</item>
+        <item name="suwOnPrimaryContainer">@color/suw_black_on_primary_container</item>
+        <item name="suwOutline">@color/suw_black_outline</item>
     </style>
 
-    <!-- Expressive filled surface card for settings groups and status summaries -->
-    <style name="Widget.AviumSetup.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardCornerRadius">@dimen/avium_card_corner_radius</item>
+    <!-- MD3E Expressive Segmented Card Shapes (24dp outer, 6dp inner) -->
+    <style name="ShapeAppearance.AviumSetup.SegTop" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">6dp</item>
+        <item name="cornerSizeBottomRight">6dp</item>
+    </style>
+
+    <style name="ShapeAppearance.AviumSetup.SegMid" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">6dp</item>
+    </style>
+
+    <style name="ShapeAppearance.AviumSetup.SegBot" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">6dp</item>
+        <item name="cornerSizeTopRight">6dp</item>
+        <item name="cornerSizeBottomLeft">24dp</item>
+        <item name="cornerSizeBottomRight">24dp</item>
+    </style>
+
+    <style name="ShapeAppearance.AviumSetup.SegSingle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Segmented card base (zero border, soft surface elevation by color step) -->
+    <style name="Widget.AviumSetup.SegCard" parent="Widget.Material3.CardView.Filled">
         <item name="cardElevation">0dp</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardBackgroundColor">?attr/suwSurface</item>
         <item name="strokeWidth">0dp</item>
     </style>
 
-    <!-- Expressive checkable card for Appearance & Navigation selection -->
+    <style name="Widget.AviumSetup.SegCard.Top" parent="Widget.AviumSetup.SegCard">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.AviumSetup.SegTop</item>
+    </style>
+
+    <style name="Widget.AviumSetup.SegCard.Mid" parent="Widget.AviumSetup.SegCard">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.AviumSetup.SegMid</item>
+    </style>
+
+    <style name="Widget.AviumSetup.SegCard.Bot" parent="Widget.AviumSetup.SegCard">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.AviumSetup.SegBot</item>
+    </style>
+
+    <style name="Widget.AviumSetup.SegCard.Single" parent="Widget.AviumSetup.SegCard">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.AviumSetup.SegSingle</item>
+    </style>
+
+    <!-- Expressive Primary Pill CTA Button (right side of footer bar) -->
+    <style name="Widget.AviumSetup.PrimaryPillButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">?attr/suwPrimary</item>
+        <item name="android:textColor">?attr/suwOnPrimary</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:paddingStart">30dp</item>
+        <item name="android:paddingEnd">30dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Lightweight Secondary Text Pill Button (left side of footer bar) -->
+    <style name="Widget.AviumSetup.FooterTextButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">?attr/suwOnVariant</item>
+        <item name="iconTint">?attr/suwOnVariant</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Legacy widget styles preserved for intermediate steps -->
+    <style name="Widget.AviumSetup.Card" parent="Widget.AviumSetup.SegCard.Single" />
+
     <style name="Widget.AviumSetup.SelectableCard" parent="Widget.Material3.CardView.Outlined">
-        <item name="cardCornerRadius">@dimen/avium_card_corner_radius</item>
+        <item name="cardCornerRadius">24dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
-        <item name="strokeColor">?attr/colorOutlineVariant</item>
-        <item name="strokeWidth">@dimen/avium_card_stroke_width</item>
+        <item name="cardBackgroundColor">?attr/suwSurface</item>
+        <item name="strokeColor">?attr/suwOutline</item>
+        <item name="strokeWidth">1dp</item>
         <item name="android:checkable">true</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
 
-    <!-- Expressive tonal pill button (Language picker, Vision settings, etc.) -->
     <style name="Widget.AviumSetup.PillButton" parent="Widget.Material3.Button.TonalButton">
-        <item name="cornerRadius">@dimen/avium_pill_corner_radius</item>
-        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:minHeight">54dp</item>
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
-    <!-- Expressive outlined pill button (secondary utility action like Emergency Call) -->
     <style name="Widget.AviumSetup.OutlinedPillButton" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="cornerRadius">@dimen/avium_pill_corner_radius</item>
+        <item name="cornerRadius">28dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingStart">18dp</item>
         <item name="android:paddingEnd">18dp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="strokeColor">?attr/suwOutline</item>
     </style>
 
     <!-- Typography helpers -->
     <style name="TextAppearance.AviumSetup.CardTitle" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textColor">?attr/suwOnSurface</item>
+        <item name="android:textSize">17sp</item>
     </style>
 
     <style name="TextAppearance.AviumSetup.CardSubtitle" parent="TextAppearance.Material3.BodyMedium">
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColor">?attr/suwOnVariant</item>
+        <item name="android:textSize">14sp</item>
     </style>
 
     <style name="TextAppearance.AviumSetup.SectionLabel" parent="TextAppearance.Material3.LabelLarge">
-        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/suwPrimary</item>
     </style>
 </resources>

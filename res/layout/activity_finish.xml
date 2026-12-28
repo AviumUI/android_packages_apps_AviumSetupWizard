@@ -1,72 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Copyright (C) 2026 The AviumUI Project
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
-<com.google.android.setupdesign.GlifLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/setup_wizard_layout"
+    android:id="@+id/finish_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:icon="@drawable/ic_check_circle"
-    app:sucHeaderText="@string/finish_title"
-    app:sudDescriptionText="@string/finish_subtitle">
+    android:background="?attr/suwBg"
+    android:orientation="vertical">
 
+    <!-- Upper Half: Large Centered Luminous Avium Orb + Crisp Check Pill -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <View
+            android:layout_width="276dp"
+            android:layout_height="276dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_avium_hero_halo" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/finish_hero_image"
+                android:layout_width="172dp"
+                android:layout_height="172dp"
+                android:contentDescription="@string/cd_setup_complete"
+                android:scaleType="fitCenter"
+                android:src="@drawable/avium_boot_orb" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_status_pill_primary"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_check_mark" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/finish_badge_done"
+                    android:textColor="?attr/suwOnPrimaryContainer"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Lower Section: Bold Title + Selected Summary Pills (Zero verbose gray paragraph) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="@dimen/avium_space_lg"
-        android:paddingBottom="@dimen/avium_space_lg">
+        android:paddingHorizontal="28dp"
+        android:paddingBottom="18dp">
 
-        <ImageView
-            android:id="@+id/finish_hero_image"
-            android:layout_width="@dimen/avium_finish_illustration_size"
-            android:layout_height="@dimen/avium_finish_illustration_size"
-            android:layout_marginBottom="@dimen/avium_space_xxl"
-            android:contentDescription="@string/cd_setup_complete"
-            android:src="@drawable/illustration_finish_hero" />
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/finish_summary_card"
-            style="@style/Widget.AviumSetup.Card"
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="-0.025"
+            android:text="@string/finish_title"
+            android:textColor="?attr/suwOnSurface"
+            android:textSize="36sp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/avium_space_xl">
-
-                <TextView
-                    android:id="@+id/finish_headline"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/finish_card_headline"
-                    android:textAppearance="@style/TextAppearance.AviumSetup.CardTitle" />
-
-                <TextView
-                    android:id="@+id/finish_tips_text"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/avium_space_sm"
-                    android:text="@string/finish_card_summary"
-                    android:textAppearance="@style/TextAppearance.AviumSetup.CardSubtitle" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/finish_summary_chips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:chipSpacingHorizontal="10dp"
+            app:chipSpacingVertical="10dp" />
     </LinearLayout>
-</com.google.android.setupdesign.GlifLayout>
+
+    <include layout="@layout/include_suw_footer" />
+</LinearLayout>

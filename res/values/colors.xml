@@ -1,57 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Copyright (C) 2026 The AviumUI Project
-
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
 <resources>
-    <!-- Brand & expressive accents (used in illustrations & fallback tokens) -->
-    <color name="avium_brand_primary">#1B6EF3</color>
-    <color name="avium_brand_secondary">#4C8DF6</color>
-    <color name="avium_brand_container">#DCE8FF</color>
-    <color name="avium_brand_on_container">#002C6F</color>
-    <color name="avium_brand_soft_halo">#EBF2FF</color>
+    <!-- Authentic AviumUI Glif Expressive Light tokens (matched 1:1 to preview) -->
+    <color name="suw_bg">#F6F8FC</color>
+    <color name="suw_surface">#FFFFFF</color>
+    <color name="suw_container">#EBF0F9</color>
+    <color name="suw_container_high">#E1E9F6</color>
+    <color name="suw_on_surface">#181C22</color>
+    <color name="suw_on_variant">#566070</color>
+    <color name="suw_primary">#1A6CE8</color>
+    <color name="suw_on_primary">#FFFFFF</color>
+    <color name="suw_primary_container">#D6E6FF</color>
+    <color name="suw_on_primary_container">#00296B</color>
+    <color name="suw_outline">#1F181C22</color>
 
     <!-- Pure Black OLED theme tokens -->
-    <color name="avium_pure_black_bg">#000000</color>
-    <color name="avium_pure_black_card">#101216</color>
-    <color name="avium_pure_black_outline">#2A2E35</color>
+    <color name="suw_black_bg">#000000</color>
+    <color name="suw_black_surface">#0E1015</color>
+    <color name="suw_black_container">#151820</color>
+    <color name="suw_black_container_high">#1E232E</color>
+    <color name="suw_black_on_surface">#F2F5FA</color>
+    <color name="suw_black_on_variant">#8E99AB</color>
+    <color name="suw_black_primary">#8AB8FF</color>
+    <color name="suw_black_on_primary">#002B6C</color>
+    <color name="suw_black_primary_container">#113266</color>
+    <color name="suw_black_on_primary_container">#D6E6FF</color>
+    <color name="suw_black_outline">#1CFFFFFF</color>
 
-    <!-- Preview illustration palette: Light mockup -->
+    <!-- Legacy compatibility aliases used by other steps -->
+    <color name="avium_brand_primary">#1A6CE8</color>
+    <color name="avium_brand_secondary">#4C8DF6</color>
+    <color name="avium_brand_container">#D6E6FF</color>
+    <color name="avium_brand_on_container">#00296B</color>
+    <color name="avium_brand_soft_halo">#EBF0F9</color>
+    <color name="avium_pure_black_bg">#000000</color>
+    <color name="avium_pure_black_card">#0E1015</color>
+    <color name="avium_pure_black_outline">#1CFFFFFF</color>
+
     <color name="preview_light_frame">#D8E0EB</color>
     <color name="preview_light_bg">#F7F9FC</color>
     <color name="preview_light_card">#FFFFFF</color>
-    <color name="preview_light_accent">#1B6EF3</color>
+    <color name="preview_light_accent">#1A6CE8</color>
     <color name="preview_light_muted">#C5D0DF</color>
-
-    <!-- Preview illustration palette: Dark mockup -->
     <color name="preview_dark_frame">#3A404B</color>
     <color name="preview_dark_bg">#16191F</color>
     <color name="preview_dark_card">#242933</color>
-    <color name="preview_dark_accent">#74A9FF</color>
+    <color name="preview_dark_accent">#8AB8FF</color>
     <color name="preview_dark_muted">#495263</color>
-
-    <!-- Preview illustration palette: Pure Black mockup -->
     <color name="preview_black_frame">#2C3038</color>
     <color name="preview_black_bg">#000000</color>
     <color name="preview_black_card">#111318</color>
-    <color name="preview_black_accent">#74A9FF</color>
+    <color name="preview_black_accent">#8AB8FF</color>
     <color name="preview_black_muted">#323741</color>
-
-    <!-- Navigation preview accents -->
-    <color name="preview_nav_surface">#EEF3FA</color>
+    <color name="preview_nav_surface">#EBF0F9</color>
     <color name="preview_nav_card">#FFFFFF</color>
     <color name="preview_nav_bar">#D4DFEE</color>
-    <color name="preview_nav_pill">#1B6EF3</color>
+    <color name="preview_nav_pill">#1A6CE8</color>
     <color name="preview_nav_gesture_trail">#6EA3FF</color>
 </resources>
