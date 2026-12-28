@@ -21,16 +21,17 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
-import android.widget.RadioButton
+import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.color.MaterialColors
 import org.avium.setupwizard.R
 import org.avium.setupwizard.core.BaseSetupActivity
 import org.avium.setupwizard.core.SetupStep
 
 /**
- * Step 8: Lets the user select Light, Dark, or Pure Black OLED appearance with live preview.
+ * Step 8: 3-column mini-phone Appearance selector (Light / Dark / Pure Black OLED)
+ * matched 1:1 to the AviumUI 17.2 preview.
  */
 class AppearanceActivity : BaseSetupActivity() {
 
@@ -44,26 +45,35 @@ class AppearanceActivity : BaseSetupActivity() {
     override val layoutResId: Int = R.layout.activity_appearance
 
     private lateinit var cardLight: MaterialCardView
-    private lateinit var radioLight: RadioButton
+    private lateinit var labelLight: TextView
     private lateinit var cardDark: MaterialCardView
-    private lateinit var radioDark: RadioButton
+    private lateinit var labelDark: TextView
     private lateinit var cardPureBlack: MaterialCardView
-    private lateinit var radioPureBlack: RadioButton
+    private lateinit var labelPureBlack: TextView
 
     private var uiModeManager: UiModeManager? = null
     private var currentChoice: ThemeChoice = ThemeChoice.LIGHT
 
     override fun onSetupViews(savedInstanceState: Bundle?) {
+        val root = findViewById<View>(R.id.appearance_root)
+        val footer = findViewById<View>(R.id.suw_footer_bar)
+        applyEdgeToEdgeInsets(root, footer)
+
+        setupExpressiveHeader(
+            iconRes = R.drawable.ic_palette,
+            titleRes = R.string.appearance_title,
+            activeDotIndex = 1,
+        )
+
         uiModeManager = getSystemService(UiModeManager::class.java)
 
         cardLight = findViewById(R.id.card_theme_light)
-        radioLight = findViewById(R.id.radio_theme_light)
+        labelLight = findViewById(R.id.label_theme_light)
         cardDark = findViewById(R.id.card_theme_dark)
-        radioDark = findViewById(R.id.radio_theme_dark)
+        labelDark = findViewById(R.id.label_theme_dark)
         cardPureBlack = findViewById(R.id.card_theme_pure_black)
-        radioPureBlack = findViewById(R.id.radio_theme_pure_black)
+        labelPureBlack = findViewById(R.id.label_theme_pure_black)
 
-        // RadioButton renders selection state, so suppress MaterialCardView's corner badge icon.
         cardLight.checkedIcon = null
         cardDark.checkedIcon = null
         cardPureBlack.checkedIcon = null
@@ -76,8 +86,12 @@ class AppearanceActivity : BaseSetupActivity() {
         cardDark.setOnClickListener { applyThemeChoice(ThemeChoice.DARK) }
         cardPureBlack.setOnClickListener { applyThemeChoice(ThemeChoice.PURE_BLACK) }
 
-        setPrimaryButton(R.string.action_next) { onNavigateNext() }
-        clearSecondaryButton()
+        setupExpressiveFooter(
+            primaryTextRes = R.string.action_next,
+            onPrimaryClick = { onNavigateNext() },
+            secondaryTextRes = R.string.action_skip,
+            onSecondaryClick = { onNavigateNext() },
+        )
     }
 
     private fun resolveInitialThemeChoice(): ThemeChoice {
@@ -93,16 +107,13 @@ class AppearanceActivity : BaseSetupActivity() {
                 else -> configIsNight
             }
         }
-
         val pureBlackFromSetting = Settings.Secure.getInt(
             contentResolver,
             SETTING_PURE_BLACK_THEME,
             if (sessionState.pureBlackEnabled) 1 else 0,
         ) == 1
-        val isPureBlack = isNight && (sessionState.pureBlackEnabled || pureBlackFromSetting)
-
         return when {
-            isPureBlack -> ThemeChoice.PURE_BLACK
+            isNight && (sessionState.pureBlackEnabled || pureBlackFromSetting) -> ThemeChoice.PURE_BLACK
             isNight -> ThemeChoice.DARK
             else -> ThemeChoice.LIGHT
         }
@@ -118,18 +129,17 @@ class AppearanceActivity : BaseSetupActivity() {
 
     private fun applyThemeChoice(choice: ThemeChoice) {
         if (choice == currentChoice) return
-
         val wasNight =
             (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
         val wasPureBlack = sessionState.pureBlackEnabled
 
-        val wantNight = choice != ThemeChoice.LIGHT
-        val wantPureBlack = choice == ThemeChoice.PURE_BLACK
-
         currentChoice = choice
         syncSessionState(choice)
         updateSelectionUi(choice)
+
+        val wantNight = choice != ThemeChoice.LIGHT
+        val wantPureBlack = choice == ThemeChoice.PURE_BLACK
 
         runCatching {
             Settings.Secure.putInt(
@@ -138,68 +148,53 @@ class AppearanceActivity : BaseSetupActivity() {
                 if (wantPureBlack) 1 else 0,
             )
         }.onFailure { err ->
-            Log.w(TAG, "Failed to persist $SETTING_PURE_BLACK_THEME=$wantPureBlack", err)
+            Log.w(TAG, "Unable to persist pure black setting", err)
         }
 
-        val nightToggleSucceeded = runCatching {
-            uiModeManager?.setNightModeActivated(wantNight) ?: false
+        val targetUiMode = if (wantNight) {
+            UiModeManager.MODE_NIGHT_YES
+        } else {
+            UiModeManager.MODE_NIGHT_NO
+        }
+        runCatching {
+            uiModeManager?.nightMode = targetUiMode
         }.onFailure { err ->
-            Log.w(TAG, "Failed to set nightModeActivated=$wantNight", err)
-        }.getOrDefault(false)
+            Log.w(TAG, "Unable to set system night mode=$targetUiMode", err)
+        }
 
-        // Switching between Dark and Pure Black keeps uiMode=NIGHT, so recreate explicitly
-        // to apply Theme.AviumSetup vs Theme.AviumSetup.PureBlack immediately.
-        if (wasNight == wantNight && wasPureBlack != wantPureBlack) {
-            recreate()
-        } else if (wasNight != wantNight && !nightToggleSucceeded) {
+        val delegateMode = if (wantNight) {
+            AppCompatDelegate.MODE_NIGHT_YES
+        } else {
+            AppCompatDelegate.MODE_NIGHT_NO
+        }
+        AppCompatDelegate.setDefaultNightMode(delegateMode)
+
+        if (wasNight != wantNight || wasPureBlack != wantPureBlack) {
             recreate()
         }
     }
 
     private fun updateSelectionUi(selected: ThemeChoice) {
-        styleSelectableCard(cardLight, radioLight, selected == ThemeChoice.LIGHT)
-        styleSelectableCard(cardDark, radioDark, selected == ThemeChoice.DARK)
-        styleSelectableCard(cardPureBlack, radioPureBlack, selected == ThemeChoice.PURE_BLACK)
+        styleCard(cardLight, labelLight, selected == ThemeChoice.LIGHT)
+        styleCard(cardDark, labelDark, selected == ThemeChoice.DARK)
+        styleCard(cardPureBlack, labelPureBlack, selected == ThemeChoice.PURE_BLACK)
     }
 
-    private fun styleSelectableCard(
-        card: MaterialCardView,
-        radio: RadioButton,
-        selected: Boolean,
-    ) {
+    private fun styleCard(card: MaterialCardView, label: TextView, selected: Boolean) {
         card.isChecked = selected
-        radio.isChecked = selected
-
-        val strokeColor = MaterialColors.getColor(
-            card,
-            if (selected) {
-                androidx.appcompat.R.attr.colorPrimary
-            } else {
-                com.google.android.material.R.attr.colorOutlineVariant
-            },
+        val density = resources.displayMetrics.density
+        card.setCardBackgroundColor(
+            resolveThemeColor(if (selected) R.attr.suwPrimaryContainer else R.attr.suwSurface),
         )
-        val backgroundColor = MaterialColors.getColor(
-            card,
-            if (selected) {
-                com.google.android.material.R.attr.colorSecondaryContainer
-            } else {
-                com.google.android.material.R.attr.colorSurfaceContainerLow
-            },
+        card.strokeColor = resolveThemeColor(if (selected) R.attr.suwPrimary else R.attr.suwOutline)
+        card.strokeWidth = ((if (selected) 2.5f else 1f) * density).toInt()
+        label.setTextColor(
+            resolveThemeColor(if (selected) R.attr.suwOnPrimaryContainer else R.attr.suwOnSurface),
         )
-        val strokeWidthPx = if (selected) {
-            (SELECTED_STROKE_WIDTH_DP * resources.displayMetrics.density).toInt()
-        } else {
-            resources.getDimensionPixelSize(R.dimen.avium_card_stroke_width)
-        }
-
-        card.strokeColor = strokeColor
-        card.strokeWidth = strokeWidthPx
-        card.setCardBackgroundColor(backgroundColor)
     }
 
     companion object {
         private const val TAG = "AppearanceStep"
         private const val SETTING_PURE_BLACK_THEME = "avium_pure_black_theme"
-        private const val SELECTED_STROKE_WIDTH_DP = 2.5f
     }
 }

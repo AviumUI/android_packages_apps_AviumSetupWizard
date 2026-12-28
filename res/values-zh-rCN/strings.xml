@@ -140,4 +140,41 @@
     <string name="cd_security_lock">屏幕锁定</string>
     <string name="cd_fingerprint">生物识别</string>
     <string name="cd_setup_complete">设置完成</string>
+
+    <!-- Avium 特色与系统设置引导 -->
+    <string name="features_title">定制您的 AviumUI</string>
+    <string name="features_subtitle">在进入系统前，快速调整常用 Avium 特色功能与显示隐私设置。</string>
+    <string name="features_section_experience">Avium 特色体验</string>
+    <string name="features_island_title">灵动岛</string>
+    <string name="features_island_summary">在顶部以胶囊形态实时展示音乐、计时与通知动态</string>
+    <string name="features_lyric_title">状态栏歌词</string>
+    <string name="features_lyric_summary">播放音乐时在状态栏同步滚动显示实时歌词</string>
+    <string name="features_colored_icons_title">状态栏彩色图标</string>
+    <string name="features_colored_icons_summary">通知图标保留应用原本的彩色样式，辨识更直观</string>
+    <string name="features_section_display">显示与触控优化</string>
+    <string name="features_smooth_display_title">高刷新率流畅显示</string>
+    <string name="features_smooth_display_summary">开启高刷新率，获得更丝滑的滑动与系统动效</string>
+    <string name="features_smooth_display_summary_hz">自动提升至最高 %1$d Hz 刷新率，滑动与动画更丝滑</string>
+    <string name="features_adaptive_brightness_title">自动调节亮度</string>
+    <string name="features_adaptive_brightness_summary">根据环境光线自动调整屏幕亮度</string>
+    <string name="features_mistouch_title">口袋防误触</string>
+    <string name="features_mistouch_summary">手机放入口袋或包内时自动拦截误触操作</string>
+    <string name="features_section_privacy">隐私增强保护</string>
+    <string name="features_privacy_guard_title">应用跳转与剪贴板管控</string>
+    <string name="features_privacy_guard_summary">当应用尝试静默互拉或读取剪贴板时主动提示确认</string>
+
+    <!-- 改版精简 Expressive 文案 -->
+    <string name="welcome_title_expressive">欢迎使用\nAviumUI</string>
+    <string name="action_start_short">开始</string>
+    <string name="action_keep_defaults">保持默认</string>
+    <string name="action_enter_home">进入桌面</string>
+    <string name="navigation_gesture_short">全屏手势</string>
+    <string name="navigation_three_short">经典三键</string>
+    <string name="features_refresh_rate_title">屏幕刷新率</string>
+    <string name="features_rr_auto">动态自适应</string>
+    <string name="features_rr_high">固定高刷</string>
+    <string name="features_rr_badge_auto">动态 %1$d Hz</string>
+    <string name="features_rr_badge_high">锁定 %1$d Hz</string>
+    <string name="finish_badge_done">配置已完成</string>
+    <string name="finish_chip_gesture_no_hint">手势 · 隐藏小白条</string>
 </resources>
