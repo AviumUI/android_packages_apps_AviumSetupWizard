@@ -16,7 +16,9 @@
 
 package org.avium.setupwizard.steps
 
+import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -139,14 +141,18 @@ class AviumFeaturesActivity : BaseSetupActivity() {
     }
 
     private fun stylePillButton(btn: TextView, active: Boolean) {
-        val radius = 23f * resources.displayMetrics.density
-        btn.background = GradientDrawable().apply {
+        val pillRadius = 999f * resources.displayMetrics.density
+        val content = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = radius
+            cornerRadius = pillRadius
             setColor(
                 resolveThemeColor(if (active) R.attr.suwPrimaryContainer else R.attr.suwContainer),
             )
         }
+        val rippleColor = ColorStateList.valueOf(
+            resolveThemeColor(android.R.attr.colorControlHighlight),
+        )
+        btn.background = RippleDrawable(rippleColor, content, content)
         btn.setTextColor(
             resolveThemeColor(if (active) R.attr.suwOnPrimaryContainer else R.attr.suwOnVariant),
         )

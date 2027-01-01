@@ -37,6 +37,10 @@ class SetupEntryActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
 
         if (WizardManagerHelper.isDeviceProvisioned(this) &&
             WizardManagerHelper.isUserSetupComplete(this)
@@ -56,8 +60,8 @@ class SetupEntryActivity : AppCompatActivity() {
             putExtra(SetupFlowManager.EXTRA_BOOT_HANDOFF, !app.sessionState.bootHandoffPlayed)
         }
         startActivity(welcomeIntent)
-        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN, 0, 0)
+        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN, 0, 0, Color.BLACK)
         finish()
-        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE, 0, 0)
+        overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE, 0, 0, Color.BLACK)
     }
 }

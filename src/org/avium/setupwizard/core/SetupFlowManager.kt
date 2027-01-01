@@ -21,6 +21,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
+import com.google.android.material.color.MaterialColors
 import com.google.android.setupcompat.util.WizardManagerHelper
 import com.google.android.setupdesign.util.ThemeHelper
 import org.avium.setupwizard.R
@@ -147,18 +149,22 @@ object SetupFlowManager {
     }
 
     fun applyForwardTransition(activity: Activity) {
+        val backdropColor = MaterialColors.getColor(activity, R.attr.suwBg, Color.TRANSPARENT)
         activity.overrideActivityTransition(
             Activity.OVERRIDE_TRANSITION_OPEN,
             R.anim.suw_slide_next_in,
             R.anim.suw_slide_next_out,
+            backdropColor,
         )
     }
 
     fun applyBackwardTransition(activity: Activity) {
+        val backdropColor = MaterialColors.getColor(activity, R.attr.suwBg, Color.TRANSPARENT)
         activity.overrideActivityTransition(
             Activity.OVERRIDE_TRANSITION_CLOSE,
             R.anim.suw_slide_back_in,
             R.anim.suw_slide_back_out,
+            backdropColor,
         )
     }
 

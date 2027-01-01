@@ -194,11 +194,13 @@ class NavigationActivity : BaseSetupActivity() {
         styleSegOption(cardNavThreeButton, labelNavThree, dotNavThree, !isGestureSelected)
 
         cardNavHint.visibility = if (isGestureSelected) View.VISIBLE else View.GONE
+        val threeBtnTopRadius = if (hasGestureOverlay) rSmall else rBig
+        val threeBtnBottomRadius = if (isGestureSelected) rSmall else rBig
         cardNavThreeButton.shapeAppearanceModel = ShapeAppearanceModel.builder()
-            .setTopLeftCorner(CornerFamily.ROUNDED, rSmall)
-            .setTopRightCorner(CornerFamily.ROUNDED, rSmall)
-            .setBottomLeftCorner(CornerFamily.ROUNDED, if (isGestureSelected) rSmall else rBig)
-            .setBottomRightCorner(CornerFamily.ROUNDED, if (isGestureSelected) rSmall else rBig)
+            .setTopLeftCorner(CornerFamily.ROUNDED, threeBtnTopRadius)
+            .setTopRightCorner(CornerFamily.ROUNDED, threeBtnTopRadius)
+            .setBottomLeftCorner(CornerFamily.ROUNDED, threeBtnBottomRadius)
+            .setBottomRightCorner(CornerFamily.ROUNDED, threeBtnBottomRadius)
             .build()
 
         previewGestureBar.visibility = if (isGestureSelected) View.VISIBLE else View.GONE
@@ -231,16 +233,17 @@ class NavigationActivity : BaseSetupActivity() {
 
     private fun startGesturePreviewAnim() {
         stopGesturePreviewAnim()
+        if (!areAnimationsEnabled()) return
         val density = resources.displayMetrics.density
         val interp = PathInterpolator(0.22f, 1f, 0.36f, 1f)
 
-        val pillY = ObjectAnimator.ofFloat(previewGesturePill, View.TRANSLATION_Y, 0f, -26f * density).apply {
+        val pillY = ObjectAnimator.ofFloat(previewGesturePill, View.TRANSLATION_Y, 0f, -18f * density).apply {
             duration = 1350L
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE
             interpolator = interp
         }
-        val cardY = ObjectAnimator.ofFloat(previewAppCard, View.TRANSLATION_Y, 0f, -16f * density).apply {
+        val cardY = ObjectAnimator.ofFloat(previewAppCard, View.TRANSLATION_Y, 0f, -12f * density).apply {
             duration = 1350L
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE

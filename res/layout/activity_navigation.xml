@@ -46,6 +46,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_nav_stage"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 android:gravity="center"
                 android:minHeight="@dimen/avium_nav_stage_min_height"
                 android:orientation="horizontal"
@@ -64,7 +66,9 @@
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
-                        android:layout_weight="1">
+                        android:layout_weight="1"
+                        android:clipChildren="false"
+                        android:clipToPadding="false">
 
                         <View
                             android:id="@+id/nav_preview_app_card"
@@ -78,11 +82,13 @@
                     <FrameLayout
                         android:id="@+id/nav_preview_gesture_bar"
                         android:layout_width="match_parent"
-                        android:layout_height="20dp">
+                        android:layout_height="20dp"
+                        android:clipChildren="false"
+                        android:clipToPadding="false">
 
                         <View
                             android:id="@+id/nav_preview_gesture_pill"
-                            android:layout_width="42dp"
+                            android:layout_width="38dp"
                             android:layout_height="4dp"
                             android:layout_gravity="center"
                             android:background="@drawable/bg_nav_gesture_pill" />
@@ -94,35 +100,30 @@
                         android:layout_width="match_parent"
                         android:layout_height="22dp"
                         android:gravity="center"
+                        android:importantForAccessibility="noHideDescendants"
                         android:orientation="horizontal"
                         android:visibility="gone">
 
-                        <TextView
+                        <ImageView
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="12dp"
                             android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="◁"
-                            android:textColor="?attr/suwPrimary"
-                            android:textSize="12sp" />
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_nav_preview_back" />
 
-                        <TextView
+                        <ImageView
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="12dp"
                             android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="○"
-                            android:textColor="?attr/suwPrimary"
-                            android:textSize="12sp" />
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_nav_preview_home" />
 
-                        <TextView
+                        <ImageView
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="12dp"
                             android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="▢"
-                            android:textColor="?attr/suwPrimary"
-                            android:textSize="12sp" />
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_nav_preview_recents" />
                     </LinearLayout>
                 </LinearLayout>
 

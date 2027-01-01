@@ -21,8 +21,10 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -66,6 +68,7 @@ class WelcomeActivity : BaseSetupActivity() {
     private lateinit var bootHandoffOverlay: FrameLayout
     private lateinit var bootHandoffBackdrop: View
     private lateinit var bootHandoffOrb: FrameLayout
+    private lateinit var bootHandoffOrbRaster: ImageView
     private lateinit var bootHandoffOrbCrystal: ImageView
     private lateinit var bootHandoffWordmark: ImageView
 
@@ -104,6 +107,7 @@ class WelcomeActivity : BaseSetupActivity() {
         bootHandoffOverlay = findViewById(R.id.boot_handoff_overlay)
         bootHandoffBackdrop = findViewById(R.id.boot_handoff_backdrop)
         bootHandoffOrb = findViewById(R.id.boot_handoff_orb)
+        bootHandoffOrbRaster = findViewById(R.id.boot_handoff_orb_raster)
         bootHandoffOrbCrystal = findViewById(R.id.boot_handoff_orb_crystal)
         bootHandoffWordmark = findViewById(R.id.boot_handoff_wordmark)
 
@@ -154,19 +158,27 @@ class WelcomeActivity : BaseSetupActivity() {
     }
 
     override fun onPause() {
+        if (::bootHandoffOverlay.isInitialized && bootHandoffOverlay.visibility == View.VISIBLE) {
+            cancelPendingHandoff()
+            finishBootHandoffImmediately()
+        }
         stopOrbBreathing()
         super.onPause()
     }
 
     override fun onDestroy() {
+        cancelPendingHandoff()
+        stopOrbBreathing()
+        super.onDestroy()
+    }
+
+    private fun cancelPendingHandoff() {
         pendingHandoffRunnable?.let { mainHandler.removeCallbacks(it) }
         pendingHandoffRunnable = null
         pendingBarRestoreRunnable?.let { mainHandler.removeCallbacks(it) }
         pendingBarRestoreRunnable = null
         bootHandoffAnimator?.cancel()
         bootHandoffAnimator = null
-        stopOrbBreathing()
-        super.onDestroy()
     }
 
     private fun startOrbBreathing() {
@@ -189,23 +201,13 @@ class WelcomeActivity : BaseSetupActivity() {
         }
     }
 
-    private fun areAnimationsEnabled(): Boolean {
-        val scale = runCatching {
-            Settings.Global.getFloat(
-                contentResolver,
-                Settings.Global.ANIMATOR_DURATION_SCALE,
-                1f,
-            )
-        }.getOrDefault(1f)
-        return scale > 0f
-    }
-
     private data class BootFrameGeometry(
         val orbSize: Int,
         val orbCx: Float,
         val orbCy: Float,
     )
 
+    @SuppressLint("RtlHardcoded")
     private fun positionBootHandoffFrame(screenW: Float, screenH: Float): BootFrameGeometry {
         // Mirror vendor/avium/bootanimation/gen-bootanimation.sh exact frame geometry:
         // boxW = min(screenW, screenH), boxH = boxW * 10 / 16, centered in physical screen.
@@ -221,7 +223,7 @@ class WelcomeActivity : BaseSetupActivity() {
         bootHandoffOrb.layoutParams = FrameLayout.LayoutParams(
             bootOrbSize,
             bootOrbSize,
-            Gravity.TOP or Gravity.START,
+            Gravity.TOP or Gravity.LEFT,
         ).apply {
             leftMargin = (bootOrbCx - bootOrbSize * 0.5f).roundToInt()
             topMargin = (bootOrbCy - bootOrbSize * 0.5f).roundToInt()
@@ -241,7 +243,7 @@ class WelcomeActivity : BaseSetupActivity() {
         bootHandoffWordmark.layoutParams = FrameLayout.LayoutParams(
             wmW,
             wmH,
-            Gravity.TOP or Gravity.START,
+            Gravity.TOP or Gravity.LEFT,
         ).apply {
             leftMargin = (wmCx - wmW * 0.5f).roundToInt()
             topMargin = (wmCy - wmH * 0.5f).roundToInt()
@@ -258,6 +260,7 @@ class WelcomeActivity : BaseSetupActivity() {
         bootHandoffOverlay.visibility = View.VISIBLE
         bootHandoffBackdrop.alpha = 1f
         bootHandoffOrb.alpha = 1f
+        bootHandoffOrbRaster.alpha = 1f
         bootHandoffOrbCrystal.alpha = 0f
         bootHandoffWordmark.alpha = 1f
 
@@ -353,6 +356,11 @@ class WelcomeActivity : BaseSetupActivity() {
             interpolator = emphasized
         }
 
+        val rasterFade = ObjectAnimator.ofFloat(bootHandoffOrbRaster, View.ALPHA, 1f, 0f).apply {
+            startDelay = 160L
+            duration = 480L
+            interpolator = emphasized
+        }
         val crystalMorph = ObjectAnimator.ofFloat(bootHandoffOrbCrystal, View.ALPHA, 0f, 1f).apply {
             startDelay = 140L
             duration = 520L
@@ -408,6 +416,7 @@ class WelcomeActivity : BaseSetupActivity() {
                 orbMoveY,
                 orbScaleX,
                 orbScaleY,
+                rasterFade,
                 crystalMorph,
                 backdropFade,
                 haloFade,
@@ -433,7 +442,12 @@ class WelcomeActivity : BaseSetupActivity() {
     }
 
     private fun finishBootHandoffImmediately() {
+        pendingHandoffRunnable?.let { mainHandler.removeCallbacks(it) }
+        pendingHandoffRunnable = null
+        pendingBarRestoreRunnable?.let { mainHandler.removeCallbacks(it) }
+        pendingBarRestoreRunnable = null
         bootHandoffAnimator = null
+        window.setBackgroundDrawable(ColorDrawable(resolveThemeColor(R.attr.suwBg)))
         updateSystemBarAppearance(forceDarkBackdrop = false)
         heroImage.alpha = 1f
         heroHalo.alpha = 1f
@@ -441,6 +455,8 @@ class WelcomeActivity : BaseSetupActivity() {
         bottomBlock.translationY = 0f
         footerBar.alpha = 1f
         footerBar.translationY = 0f
+        bootHandoffOrbRaster.alpha = 1f
+        bootHandoffOrbCrystal.alpha = 0f
         bootHandoffOverlay.visibility = View.GONE
     }
 

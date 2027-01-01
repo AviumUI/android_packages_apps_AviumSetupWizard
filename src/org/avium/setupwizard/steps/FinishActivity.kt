@@ -22,6 +22,7 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.os.Bundle
 import android.provider.Settings
+import android.text.TextUtils
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.ImageView
@@ -64,6 +65,7 @@ class FinishActivity : BaseSetupActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (!areAnimationsEnabled()) return
         val delta = -6f * resources.displayMetrics.density
         if (orbFloatAnimator?.isRunning != true) {
             orbFloatAnimator = ObjectAnimator.ofFloat(heroImage, View.TRANSLATION_Y, 0f, delta).apply {
@@ -79,6 +81,9 @@ class FinishActivity : BaseSetupActivity() {
     override fun onPause() {
         orbFloatAnimator?.cancel()
         orbFloatAnimator = null
+        if (::heroImage.isInitialized) {
+            heroImage.translationY = 0f
+        }
         super.onPause()
     }
 
@@ -141,6 +146,8 @@ class FinishActivity : BaseSetupActivity() {
                 isClickable = false
                 isFocusable = false
                 isCheckable = false
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
                 chipBackgroundColor = ColorStateList.valueOf(bgColor)
                 setTextColor(textColor)
                 chipStrokeWidth = 0f

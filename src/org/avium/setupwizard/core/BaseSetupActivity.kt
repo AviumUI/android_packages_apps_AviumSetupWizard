@@ -20,6 +20,7 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -126,6 +127,17 @@ abstract class BaseSetupActivity : AppCompatActivity() {
     protected fun isNightMode(): Boolean =
         (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
+
+    protected fun areAnimationsEnabled(): Boolean {
+        val scale = runCatching {
+            Settings.Global.getFloat(
+                contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            )
+        }.getOrDefault(1f)
+        return scale > 0f
+    }
 
     /**
      * Applies edge-to-edge status bar, navigation bar, display cutout, and optional IME insets

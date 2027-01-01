@@ -168,9 +168,12 @@ class AppearanceActivity : BaseSetupActivity() {
         } else {
             AppCompatDelegate.MODE_NIGHT_NO
         }
+        val previousDelegateMode = AppCompatDelegate.getDefaultNightMode()
         AppCompatDelegate.setDefaultNightMode(delegateMode)
 
-        if (wasNight != wantNight || wasPureBlack != wantPureBlack) {
+        if (previousDelegateMode == delegateMode &&
+            (wasNight != wantNight || wasPureBlack != wantPureBlack)
+        ) {
             recreate()
         }
     }
