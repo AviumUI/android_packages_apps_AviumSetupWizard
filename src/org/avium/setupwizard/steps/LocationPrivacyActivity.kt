@@ -50,8 +50,14 @@ class LocationPrivacyActivity : BaseSetupActivity() {
         cardScanning = findViewById(R.id.card_scanning)
         switchScanning = findViewById(R.id.switch_scanning)
 
-        val initialLocationEnabled = readInitialLocationEnabled()
-        val initialScanningEnabled = readInitialScanningEnabled(initialLocationEnabled)
+        val initialLocationEnabled = savedInstanceState?.getBoolean(
+            KEY_LOCATION_ENABLED,
+            readInitialLocationEnabled(),
+        ) ?: readInitialLocationEnabled()
+        val initialScanningEnabled = savedInstanceState?.getBoolean(
+            KEY_SCANNING_ENABLED,
+            readInitialScanningEnabled(initialLocationEnabled),
+        ) ?: readInitialScanningEnabled(initialLocationEnabled)
 
         switchLocation.isChecked = initialLocationEnabled
         switchScanning.isChecked = initialScanningEnabled
@@ -149,8 +155,20 @@ class LocationPrivacyActivity : BaseSetupActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::switchLocation.isInitialized) {
+            outState.putBoolean(KEY_LOCATION_ENABLED, switchLocation.isChecked)
+        }
+        if (::switchScanning.isInitialized) {
+            outState.putBoolean(KEY_SCANNING_ENABLED, switchScanning.isChecked)
+        }
+    }
+
     companion object {
         private const val TAG = "LocationPrivacyStep"
+        private const val KEY_LOCATION_ENABLED = "location_enabled"
+        private const val KEY_SCANNING_ENABLED = "scanning_enabled"
         private const val UNSET_VALUE = -1
         private const val DISABLED_CARD_ALPHA = 0.5f
     }

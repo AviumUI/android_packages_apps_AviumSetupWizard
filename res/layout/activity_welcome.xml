@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,122 +28,145 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Upper Canvas: Monumental centered luminous Avium Orb -->
-        <FrameLayout
-            android:id="@+id/welcome_hero_stage"
+        <ScrollView
+            android:id="@+id/welcome_scroll_view"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:clipChildren="false"
-            android:clipToPadding="false">
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbars="none">
 
-            <View
-                android:id="@+id/welcome_hero_halo"
-                android:layout_width="304dp"
-                android:layout_height="304dp"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_avium_hero_halo" />
-
-            <ImageView
-                android:id="@+id/welcome_hero_image"
-                android:layout_width="196dp"
-                android:layout_height="196dp"
-                android:layout_gravity="center"
-                android:contentDescription="@string/cd_avium_logo"
-                android:scaleType="fitCenter"
-                android:src="@drawable/avium_crystal_orb" />
-        </FrameLayout>
-
-        <!-- Lower Masthead: Strict 24dp Left/Right Rail -->
-        <LinearLayout
-            android:id="@+id/welcome_bottom_block"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="24dp"
-            android:paddingBottom="16dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.14"
-                android:text="AVIUMUI 17.2"
-                android:textColor="?attr/suwPrimary"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/welcome_title_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="-0.035"
-                android:lineSpacingMultiplier="1.04"
-                android:text="@string/welcome_title_expressive"
-                android:textColor="?attr/suwOnSurface"
-                android:textSize="42sp" />
-
-            <!-- Strict 24dp-rail Action Row: Language Pill (flex) + 56dp Circle Vision Button -->
             <LinearLayout
-                android:id="@+id/welcome_action_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
 
-                <LinearLayout
-                    android:id="@+id/btn_language_picker"
-                    android:layout_width="0dp"
-                    android:layout_height="56dp"
+                <!-- Upper Canvas: Monumental centered luminous Avium Orb -->
+                <FrameLayout
+                    android:id="@+id/welcome_hero_stage"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_pill_tonal"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="20dp">
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:minHeight="@dimen/avium_welcome_hero_min_height">
+
+                    <View
+                        android:id="@+id/welcome_hero_halo"
+                        android:layout_width="@dimen/avium_welcome_halo_size"
+                        android:layout_height="@dimen/avium_welcome_halo_size"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_avium_hero_halo" />
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_language"
-                        app:tint="?attr/suwPrimary" />
+                        android:id="@+id/welcome_hero_image"
+                        android:layout_width="@dimen/avium_welcome_orb_size"
+                        android:layout_height="@dimen/avium_welcome_orb_size"
+                        android:layout_gravity="center"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/cd_avium_logo"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/avium_crystal_orb" />
+                </FrameLayout>
+
+                <!-- Lower Masthead: Responsive Rail -->
+                <LinearLayout
+                    android:id="@+id/welcome_bottom_block"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/avium_screen_padding_h"
+                    android:paddingBottom="@dimen/avium_welcome_bottom_padding">
 
                     <TextView
-                        android:id="@+id/text_language_label"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="12dp"
-                        android:layout_weight="1"
-                        android:ellipsize="end"
                         android:fontFamily="sans-serif-medium"
-                        android:maxLines="1"
-                        android:text="@string/welcome_language_button"
+                        android:letterSpacing="0.14"
+                        android:text="AVIUMUI 17.2"
+                        android:textColor="?attr/suwPrimary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/welcome_title_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="-0.035"
+                        android:lineSpacingMultiplier="1.04"
+                        android:text="@string/welcome_title_expressive"
                         android:textColor="?attr/suwOnSurface"
-                        android:textSize="16sp" />
+                        android:textSize="@dimen/avium_welcome_title_size" />
 
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_expand_more" />
+                    <!-- Action Row: Language Pill (flex) + 56dp Circle Vision Button -->
+                    <LinearLayout
+                        android:id="@+id/welcome_action_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/avium_welcome_action_margin_top"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/btn_language_picker"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_tonal"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:minHeight="56dp"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="20dp"
+                            android:paddingVertical="12dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_language"
+                                app:tint="?attr/suwPrimary" />
+
+                            <TextView
+                                android:id="@+id/text_language_label"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="12dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:fontFamily="sans-serif-medium"
+                                android:maxLines="1"
+                                android:text="@string/welcome_language_button"
+                                android:textColor="?attr/suwOnSurface"
+                                android:textSize="16sp" />
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_expand_more" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/btn_vision_settings"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginStart="12dp"
+                            android:background="@drawable/bg_circle_tonal"
+                            android:contentDescription="@string/welcome_vision_settings"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_accessibility"
+                            app:tint="?attr/suwPrimary" />
+                    </LinearLayout>
                 </LinearLayout>
-
-                <ImageButton
-                    android:id="@+id/btn_vision_settings"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:layout_marginStart="12dp"
-                    android:background="@drawable/bg_circle_tonal"
-                    android:contentDescription="@string/welcome_vision_settings"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_accessibility"
-                    app:tint="?attr/suwPrimary" />
             </LinearLayout>
-        </LinearLayout>
+        </ScrollView>
 
         <include layout="@layout/include_suw_footer" />
     </LinearLayout>

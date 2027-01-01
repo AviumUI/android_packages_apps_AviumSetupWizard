@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -8,98 +23,123 @@
     android:background="?attr/suwBg"
     android:orientation="vertical">
 
-    <!-- Upper Canvas: Large Luminous Orb + Crisp Status Pill -->
-    <FrameLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:clipChildren="false"
-        android:clipToPadding="false">
-
-        <View
-            android:layout_width="292dp"
-            android:layout_height="292dp"
-            android:layout_gravity="center"
-            android:background="@drawable/bg_avium_hero_halo" />
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbars="none">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center_horizontal"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/finish_hero_image"
-                android:layout_width="180dp"
-                android:layout_height="180dp"
-                android:contentDescription="@string/cd_setup_complete"
-                android:scaleType="fitCenter"
-                android:src="@drawable/avium_crystal_orb" />
+            <!-- Upper Canvas: Luminous Orb + Crisp Status Pill -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:minHeight="@dimen/avium_finish_hero_min_height">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_status_pill_primary"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="18dp">
+                <View
+                    android:layout_width="@dimen/avium_finish_halo_size"
+                    android:layout_height="@dimen/avium_finish_halo_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_avium_hero_halo" />
 
-                <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_check_mark" />
-
-                <TextView
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_gravity="center"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:id="@+id/finish_hero_image"
+                        android:layout_width="@dimen/avium_finish_orb_size"
+                        android:layout_height="@dimen/avium_finish_orb_size"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/cd_setup_complete"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/avium_crystal_orb" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/avium_finish_badge_margin_top"
+                        android:background="@drawable/bg_status_pill_primary"
+                        android:gravity="center_vertical"
+                        android:minHeight="38dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="8dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_check_mark" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/finish_badge_short"
+                            android:textColor="?attr/suwOnPrimaryContainer"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Lower Masthead: Responsive Rail -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/avium_screen_padding_h"
+                android:paddingBottom="@dimen/avium_welcome_bottom_padding">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
-                    android:text="@string/finish_badge_short"
-                    android:textColor="?attr/suwOnPrimaryContainer"
-                    android:textSize="14sp" />
+                    android:letterSpacing="0.14"
+                    android:text="@string/eyebrow_finish"
+                    android:textAllCaps="true"
+                    android:textColor="?attr/suwPrimary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="-0.035"
+                    android:text="@string/finish_title_short"
+                    android:textColor="?attr/suwOnSurface"
+                    android:textSize="@dimen/avium_finish_title_size" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/finish_summary_chips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/avium_finish_chips_margin_top"
+                    app:chipSpacingHorizontal="10dp"
+                    app:chipSpacingVertical="10dp" />
             </LinearLayout>
         </LinearLayout>
-    </FrameLayout>
-
-    <!-- Lower Masthead: Strict 24dp Rail -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingBottom="16dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.14"
-            android:text="@string/eyebrow_finish"
-            android:textAllCaps="true"
-            android:textColor="?attr/suwPrimary"
-            android:textSize="12sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="-0.035"
-            android:text="@string/finish_title_short"
-            android:textColor="?attr/suwOnSurface"
-            android:textSize="40sp" />
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/finish_summary_chips"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            app:chipSpacingHorizontal="10dp"
-            app:chipSpacingVertical="10dp" />
-    </LinearLayout>
+    </ScrollView>
 
     <include layout="@layout/include_suw_footer" />
 </LinearLayout>

@@ -79,30 +79,31 @@
             </intent-filter>
         </activity>
 
-        <!-- Step 1: Welcome (recreates cleanly on locale / uiMode change) -->
+        <!-- Step 1: Welcome -->
         <activity
             android:name=".steps.WelcomeActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
             android:immersive="true"
             android:theme="@style/Theme.AviumSetup.WelcomeBoot" />
 
-        <!-- Sub-step: Locale Picker (recreates cleanly on locale change) -->
+        <!-- Sub-step: Locale Picker -->
         <activity
             android:name=".steps.LocalePickerActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
             android:immersive="true"
-            android:theme="@style/Theme.AviumSetup" />
+            android:theme="@style/Theme.AviumSetup"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
 
         <!-- Step 2: SIM Check -->
         <activity
             android:name=".steps.SimCheckActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -112,7 +113,7 @@
         <!-- Step 3: Network Setup -->
         <activity
             android:name=".steps.NetworkStepActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -122,7 +123,7 @@
         <!-- Step 4: Date & Time -->
         <activity
             android:name=".steps.DateTimeActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -132,7 +133,7 @@
         <!-- Step 5: Restore Backup -->
         <activity
             android:name=".steps.RestoreStepActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -142,7 +143,7 @@
         <!-- Step 6: Location & Privacy -->
         <activity
             android:name=".steps.LocationPrivacyActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -152,17 +153,17 @@
         <!-- Step 7: Biometrics & Screen Lock -->
         <activity
             android:name=".steps.BiometricsLockActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
             android:immersive="true"
             android:theme="@style/Theme.AviumSetup" />
 
-        <!-- Step 8: Appearance (recreates cleanly on uiMode change) -->
+        <!-- Step 8: Appearance -->
         <activity
             android:name=".steps.AppearanceActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -172,7 +173,7 @@
         <!-- Step 9: System Navigation -->
         <activity
             android:name=".steps.NavigationActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -182,7 +183,7 @@
         <!-- Step 10: Avium Experience & System Settings Guide -->
         <activity
             android:name=".steps.AviumFeaturesActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -192,7 +193,7 @@
         <!-- Step 11: Finish -->
         <activity
             android:name=".steps.FinishActivity"
-            android:configChanges="keyboard|keyboardHidden|screenSize|smallestScreenSize|screenLayout|orientation"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="false"

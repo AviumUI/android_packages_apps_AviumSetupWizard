@@ -49,6 +49,7 @@ class LocalePickerActivity : BaseSetupActivity() {
 
     private lateinit var recyclerLayout: GlifRecyclerLayout
     private lateinit var adapter: LocaleAdapter
+    private var currentSearchQuery: String = ""
 
     override fun showBackButton(): Boolean = true
 
@@ -68,9 +69,17 @@ class LocalePickerActivity : BaseSetupActivity() {
         )
         recyclerLayout.setAdapter(adapter)
 
+        currentSearchQuery = savedInstanceState?.getString(KEY_SEARCH_QUERY).orEmpty()
+
         val searchInput: TextInputEditText? =
             recyclerLayout.findManagedViewById<TextInputEditText>(R.id.locale_search_input)
                 ?: glifLayout.findViewById(R.id.locale_search_input)
+
+        if (currentSearchQuery.isNotEmpty()) {
+            searchInput?.setText(currentSearchQuery)
+            searchInput?.setSelection(currentSearchQuery.length)
+            adapter.filter(currentSearchQuery)
+        }
 
         searchInput?.addTextChangedListener(
             object : TextWatcher {
@@ -89,7 +98,8 @@ class LocalePickerActivity : BaseSetupActivity() {
                 ) = Unit
 
                 override fun afterTextChanged(s: Editable?) {
-                    adapter.filter(s?.toString().orEmpty())
+                    currentSearchQuery = s?.toString().orEmpty()
+                    adapter.filter(currentSearchQuery)
                     recyclerLayout.updateFooterBarBackground()
                 }
             },
@@ -263,7 +273,13 @@ class LocalePickerActivity : BaseSetupActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_SEARCH_QUERY, currentSearchQuery)
+    }
+
     companion object {
         private const val TAG = "LocalePickerActivity"
+        private const val KEY_SEARCH_QUERY = "search_query"
     }
 }

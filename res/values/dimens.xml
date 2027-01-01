@@ -27,15 +27,67 @@
     <dimen name="avium_card_corner_radius_sm">18dp</dimen>
     <dimen name="avium_pill_corner_radius">28dp</dimen>
     <dimen name="avium_card_stroke_width">1.5dp</dimen>
-    <dimen name="avium_card_padding">18dp</dimen>
+    <dimen name="avium_card_padding">16dp</dimen>
 
     <dimen name="avium_icon_size_sm">20dp</dimen>
     <dimen name="avium_icon_size_md">24dp</dimen>
     <dimen name="avium_icon_size_lg">32dp</dimen>
-    <dimen name="avium_hero_illustration_size">184dp</dimen>
-    <dimen name="avium_finish_illustration_size">168dp</dimen>
+    <dimen name="avium_hero_illustration_size">148dp</dimen>
+    <dimen name="avium_finish_illustration_size">140dp</dimen>
     <dimen name="avium_theme_preview_width">72dp</dimen>
     <dimen name="avium_theme_preview_height">96dp</dimen>
     <dimen name="avium_nav_preview_width">96dp</dimen>
     <dimen name="avium_nav_preview_height">80dp</dimen>
+
+    <!-- Responsive Expressive layout tokens (compact-safe baseline) -->
+    <dimen name="avium_max_content_width">560dp</dimen>
+    <dimen name="avium_screen_padding_h">18dp</dimen>
+
+    <!-- Header -->
+    <dimen name="avium_header_padding_top">8dp</dimen>
+    <dimen name="avium_header_padding_bottom">12dp</dimen>
+    <dimen name="avium_header_top_bar_height">44dp</dimen>
+    <dimen name="avium_header_eyebrow_margin_top">12dp</dimen>
+    <dimen name="avium_header_title_size">28sp</dimen>
+
+    <!-- Footer -->
+    <dimen name="avium_footer_padding_top">12dp</dimen>
+    <dimen name="avium_footer_padding_bottom">16dp</dimen>
+    <dimen name="avium_footer_primary_min_height">52dp</dimen>
+    <dimen name="avium_footer_primary_padding_h">24dp</dimen>
+
+    <!-- Welcome & Finish Hero -->
+    <dimen name="avium_welcome_halo_size">216dp</dimen>
+    <dimen name="avium_welcome_orb_size">144dp</dimen>
+    <dimen name="avium_welcome_hero_min_height">188dp</dimen>
+    <dimen name="avium_welcome_title_size">34sp</dimen>
+    <dimen name="avium_welcome_action_margin_top">18dp</dimen>
+    <dimen name="avium_welcome_bottom_padding">12dp</dimen>
+
+    <dimen name="avium_finish_halo_size">208dp</dimen>
+    <dimen name="avium_finish_orb_size">136dp</dimen>
+    <dimen name="avium_finish_hero_min_height">204dp</dimen>
+    <dimen name="avium_finish_badge_margin_top">14dp</dimen>
+    <dimen name="avium_finish_title_size">32sp</dimen>
+    <dimen name="avium_finish_chips_margin_top">14dp</dimen>
+
+    <!-- Appearance 3-column mini-phone cards -->
+    <dimen name="avium_theme_card_gap">6dp</dimen>
+    <dimen name="avium_theme_card_corner_radius">20dp</dimen>
+    <dimen name="avium_theme_card_inner_padding">6dp</dimen>
+    <dimen name="avium_theme_preview_card_height">160dp</dimen>
+    <dimen name="avium_theme_preview_padding">7dp</dimen>
+    <dimen name="avium_theme_clock_size">13dp</dimen>
+    <dimen name="avium_theme_dot_size">8dp</dimen>
+    <dimen name="avium_theme_dot_gap">4dp</dimen>
+    <dimen name="avium_theme_label_size">14sp</dimen>
+
+    <!-- Navigation preview stage -->
+    <dimen name="avium_nav_stage_min_height">168dp</dimen>
+    <dimen name="avium_nav_stage_padding">14dp</dimen>
+    <dimen name="avium_nav_phone_width">92dp</dimen>
+    <dimen name="avium_nav_phone_height">138dp</dimen>
+    <dimen name="avium_nav_app_card_height">74dp</dimen>
+    <dimen name="avium_nav_caption_margin_start">16dp</dimen>
+    <dimen name="avium_nav_caption_text_size">18sp</dimen>
 </resources>

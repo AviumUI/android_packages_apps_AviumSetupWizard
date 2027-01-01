@@ -1,18 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/suw_header_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingHorizontal="24dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="16dp">
+    android:paddingHorizontal="@dimen/avium_screen_padding_h"
+    android:paddingTop="@dimen/avium_header_padding_top"
+    android:paddingBottom="@dimen/avium_header_padding_bottom">
 
-    <!-- Top Architectural Rail: Circular Back Button + Swiss Tabular Step Counter + Hairline Progress -->
+    <!-- Top Architectural Rail: Circular Back Button + Segmented Hairline Progress -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="@dimen/avium_header_top_bar_height"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -38,27 +53,30 @@
             android:orientation="horizontal" />
     </LinearLayout>
 
-    <!-- Neo-Swiss Eyebrow Index (tracked uppercase/tabular) -->
+    <!-- Neo-Swiss Eyebrow Index -->
     <TextView
         android:id="@+id/suw_step_eyebrow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="@dimen/avium_header_eyebrow_margin_top"
+        android:ellipsize="end"
         android:fontFamily="sans-serif-medium"
         android:letterSpacing="0.12"
+        android:maxLines="1"
         android:textAllCaps="true"
         android:textColor="?attr/suwPrimary"
         android:textSize="12sp" />
 
-    <!-- Monumental Swiss-MD3 Display Title (flush-left on 24dp grid rail) -->
+    <!-- Monumental Swiss-MD3 Display Title -->
     <TextView
         android:id="@+id/suw_step_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
+        android:breakStrategy="balanced"
         android:fontFamily="sans-serif-medium"
         android:letterSpacing="-0.03"
         android:lineSpacingMultiplier="1.05"
         android:textColor="?attr/suwOnSurface"
-        android:textSize="36sp" />
+        android:textSize="@dimen/avium_header_title_size" />
 </LinearLayout>

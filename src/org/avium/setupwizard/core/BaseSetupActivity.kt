@@ -16,14 +16,12 @@
 
 package org.avium.setupwizard.core
 
-import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
@@ -43,12 +41,14 @@ import com.google.android.setupcompat.util.SystemBarHelper
 import com.google.android.setupdesign.GlifLayout
 import com.google.android.setupdesign.template.FloatingBackButtonMixin
 import org.avium.setupwizard.R
+import java.util.Locale
 
 /**
  * Base class for every AviumSetupWizard step screen.
  *
- * Supports both native full-bleed Expressive layouts (matched 1:1 to AviumUI 17.2 design)
- * and standard [GlifLayout] step layouts.
+ * Supports both native full-bleed Expressive layouts and standard [GlifLayout] step layouts
+ * with safe display-cutout / system-bar insets and responsive max-width centering across
+ * phones, compact displays, landscape, foldables, and tablets.
  */
 abstract class BaseSetupActivity : AppCompatActivity() {
 
@@ -77,6 +77,9 @@ abstract class BaseSetupActivity : AppCompatActivity() {
     protected val floatingBackButtonMixin: FloatingBackButtonMixin?
         get() = glifLayoutOrNull?.getMixin(FloatingBackButtonMixin::class.java)
 
+    private var appliedPureBlackTheme: Boolean = false
+    private var darkSystemBarBackdrop: Boolean = false
+
     open fun showBackButton(): Boolean =
         currentStep != SetupStep.WELCOME && currentStep != SetupStep.FINISH
 
@@ -92,6 +95,7 @@ abstract class BaseSetupActivity : AppCompatActivity() {
         setContentView(layoutResId)
 
         glifLayoutOrNull = findViewById(R.id.setup_wizard_layout)
+        glifLayoutOrNull?.let { applyGlifCutoutInsets(it) }
         configureFloatingBackButton()
         configureBackDispatcher()
 
@@ -100,7 +104,13 @@ abstract class BaseSetupActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        val wantPureBlack = sessionState.pureBlackEnabled && isNightMode()
+        if (wantPureBlack != appliedPureBlackTheme) {
+            recreate()
+            return
+        }
         SystemBarHelper.setBackButtonVisible(window, showBackButton())
+        updateSystemBarAppearance(forceDarkBackdrop = darkSystemBarBackdrop)
     }
 
     protected open fun onSetupViews(savedInstanceState: Bundle?) = Unit
@@ -113,31 +123,126 @@ abstract class BaseSetupActivity : AppCompatActivity() {
         SetupFlowManager.goBack(this)
     }
 
+    protected fun isNightMode(): Boolean =
+        (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+
     /**
-     * Applies edge-to-edge status bar & navigation bar insets cleanly to a custom root container.
+     * Applies edge-to-edge status bar, navigation bar, display cutout, and optional IME insets
+     * cleanly without accumulating padding across repeated inset dispatches, and centers content
+     * within a responsive max-width rail on wide screens, landscape phones, foldables, and tablets.
      */
-    protected fun applyEdgeToEdgeInsets(topTarget: View, bottomTarget: View = topTarget) {
-        val initialTop = topTarget.paddingTop
-        val initialBottom = bottomTarget.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(topTarget) { _, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            topTarget.setPadding(
-                topTarget.paddingLeft,
-                initialTop + bars.top,
-                topTarget.paddingRight,
-                if (topTarget === bottomTarget) initialBottom + bars.bottom else topTarget.paddingBottom,
-            )
-            if (bottomTarget !== topTarget) {
-                bottomTarget.setPadding(
-                    bottomTarget.paddingLeft,
-                    bottomTarget.paddingTop,
-                    bottomTarget.paddingRight,
-                    initialBottom + bars.bottom,
-                )
+    protected fun applyEdgeToEdgeInsets(
+        topTarget: View,
+        bottomTarget: View = topTarget,
+        includeIme: Boolean = false,
+        constrainMaxWidth: Boolean = true,
+    ) {
+        val initialTopLeft = topTarget.paddingLeft
+        val initialTopTop = topTarget.paddingTop
+        val initialTopRight = topTarget.paddingRight
+        val initialTopBottom = topTarget.paddingBottom
+        val initialBottomLeft = bottomTarget.paddingLeft
+        val initialBottomTop = bottomTarget.paddingTop
+        val initialBottomRight = bottomTarget.paddingRight
+        val initialBottomBottom = bottomTarget.paddingBottom
+        val maxContentWidth = resources.getDimensionPixelSize(R.dimen.avium_max_content_width)
+
+        val insetMask = WindowInsetsCompat.Type.systemBars() or
+            WindowInsetsCompat.Type.displayCutout() or
+            (if (includeIme) WindowInsetsCompat.Type.ime() else 0)
+
+        fun applyWithInsets(insets: WindowInsetsCompat) {
+            val safe = insets.getInsets(insetMask)
+            val extraRail = if (constrainMaxWidth && maxContentWidth > 0) {
+                val width = topTarget.width.takeIf { it > 0 }
+                    ?: windowManager.currentWindowMetrics.bounds.width()
+                val available = (width - safe.left - safe.right).coerceAtLeast(0)
+                ((available - maxContentWidth) / 2).coerceAtLeast(0)
+            } else {
+                0
             }
+
+            val resolvedLeft = initialTopLeft + safe.left + extraRail
+            val resolvedTop = initialTopTop + safe.top
+            val resolvedRight = initialTopRight + safe.right + extraRail
+            val resolvedBottom = if (topTarget === bottomTarget) {
+                initialTopBottom + safe.bottom
+            } else {
+                initialTopBottom
+            }
+
+            if (topTarget.paddingLeft != resolvedLeft ||
+                topTarget.paddingTop != resolvedTop ||
+                topTarget.paddingRight != resolvedRight ||
+                topTarget.paddingBottom != resolvedBottom
+            ) {
+                topTarget.setPadding(resolvedLeft, resolvedTop, resolvedRight, resolvedBottom)
+            }
+
+            if (bottomTarget !== topTarget) {
+                val footerBottom = initialBottomBottom + safe.bottom
+                if (bottomTarget.paddingLeft != initialBottomLeft ||
+                    bottomTarget.paddingTop != initialBottomTop ||
+                    bottomTarget.paddingRight != initialBottomRight ||
+                    bottomTarget.paddingBottom != footerBottom
+                ) {
+                    bottomTarget.setPadding(
+                        initialBottomLeft,
+                        initialBottomTop,
+                        initialBottomRight,
+                        footerBottom,
+                    )
+                }
+            }
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(topTarget) { _, insets ->
+            applyWithInsets(insets)
             insets
         }
+
+        if (constrainMaxWidth) {
+            topTarget.addOnLayoutChangeListener { view, left, _, right, _, oldLeft, _, oldRight, _ ->
+                if ((right - left) != (oldRight - oldLeft)) {
+                    view.post {
+                        ViewCompat.getRootWindowInsets(view)?.let { applyWithInsets(it) }
+                    }
+                }
+            }
+        }
+
         ViewCompat.requestApplyInsets(topTarget)
+    }
+
+    /**
+     * Protects [GlifLayout] screens against horizontal/vertical display cutouts that extend
+     * beyond system bars (e.g., landscape punch-hole cameras) without double-padding or
+     * disrupting GlifLayout's built-in system-bar & IME inset handling.
+     */
+    private fun applyGlifCutoutInsets(glif: GlifLayout) {
+        val initialLeft = glif.paddingLeft
+        val initialTop = glif.paddingTop
+        val initialRight = glif.paddingRight
+        val initialBottom = glif.paddingBottom
+        glif.setOnApplyWindowInsetsListener { view, windowInsets ->
+            val compat = WindowInsetsCompat.toWindowInsetsCompat(windowInsets, view)
+            val bars = compat.getInsets(WindowInsetsCompat.Type.systemBars())
+            val cutout = compat.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val newLeft = initialLeft + (cutout.left - bars.left).coerceAtLeast(0)
+            val newTop = initialTop + (cutout.top - bars.top).coerceAtLeast(0)
+            val newRight = initialRight + (cutout.right - bars.right).coerceAtLeast(0)
+            val newBottom = initialBottom + (cutout.bottom - bars.bottom).coerceAtLeast(0)
+            if (view.paddingLeft != newLeft ||
+                view.paddingTop != newTop ||
+                view.paddingRight != newRight ||
+                view.paddingBottom != newBottom
+            ) {
+                view.setPadding(newLeft, newTop, newRight, newBottom)
+            }
+            view.onApplyWindowInsets(windowInsets)
+        }
+        glif.requestApplyInsets()
     }
 
     /**
@@ -157,7 +262,13 @@ abstract class BaseSetupActivity : AppCompatActivity() {
 
         val eyebrowView = findViewById<TextView?>(R.id.suw_step_eyebrow)
         if (eyebrowView != null) {
-            val idxText = String.format("%02d / %02d  ·  %s", stepNumber, totalSteps, getString(eyebrowRes))
+            val idxText = String.format(
+                Locale.getDefault(),
+                "%02d / %02d  ·  %s",
+                stepNumber,
+                totalSteps,
+                getString(eyebrowRes),
+            )
             eyebrowView.text = idxText
         }
 
@@ -217,7 +328,7 @@ abstract class BaseSetupActivity : AppCompatActivity() {
                 }
                 secondaryBtn.setOnClickListener { onSecondaryClick() }
             } else {
-                secondaryBtn.visibility = View.INVISIBLE
+                secondaryBtn.visibility = View.GONE
             }
         }
     }
@@ -310,18 +421,17 @@ abstract class BaseSetupActivity : AppCompatActivity() {
     }
 
     protected fun updateSystemBarAppearance(forceDarkBackdrop: Boolean = false) {
-        val isNight = forceDarkBackdrop ||
-            (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
+        darkSystemBarBackdrop = forceDarkBackdrop
+        val isNight = forceDarkBackdrop || isNightMode()
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
         insetsController.isAppearanceLightStatusBars = !isNight
         insetsController.isAppearanceLightNavigationBars = !isNight
     }
 
     private fun applyAviumTheme() {
-        val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
-        if (sessionState.pureBlackEnabled && isNight) {
+        val usePureBlack = sessionState.pureBlackEnabled && isNightMode()
+        appliedPureBlackTheme = usePureBlack
+        if (usePureBlack) {
             setTheme(R.style.Theme_AviumSetup_PureBlack)
         } else {
             setTheme(baseThemeResId())
@@ -332,8 +442,8 @@ abstract class BaseSetupActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
-        updateSystemBarAppearance(forceDarkBackdrop = false)
         SystemBarHelper.setBackButtonVisible(window, showBackButton())
+        updateSystemBarAppearance(forceDarkBackdrop = false)
     }
 
     private fun configureFloatingBackButton() {

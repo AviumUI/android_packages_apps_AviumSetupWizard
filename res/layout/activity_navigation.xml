@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2026 The AviumUI Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,29 +29,32 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="24dp"
+            android:paddingHorizontal="@dimen/avium_screen_padding_h"
             android:paddingTop="8dp"
             android:paddingBottom="16dp">
 
-            <!-- Animated Preview Stage (matched to preview) -->
+            <!-- Animated Preview Stage -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
+                android:layout_height="wrap_content"
                 android:background="@drawable/bg_nav_stage"
                 android:gravity="center"
+                android:minHeight="@dimen/avium_nav_stage_min_height"
                 android:orientation="horizontal"
-                android:padding="18dp">
+                android:padding="@dimen/avium_nav_stage_padding">
 
                 <!-- Mini Animated Phone Frame -->
                 <LinearLayout
-                    android:layout_width="106dp"
-                    android:layout_height="158dp"
+                    android:layout_width="@dimen/avium_nav_phone_width"
+                    android:layout_height="@dimen/avium_nav_phone_height"
                     android:background="@drawable/bg_nav_phone_frame"
                     android:clipChildren="false"
                     android:clipToPadding="false"
@@ -51,7 +69,7 @@
                         <View
                             android:id="@+id/nav_preview_app_card"
                             android:layout_width="match_parent"
-                            android:layout_height="88dp"
+                            android:layout_height="@dimen/avium_nav_app_card_height"
                             android:layout_gravity="center"
                             android:background="@drawable/bg_nav_phone_card" />
                     </FrameLayout>
@@ -110,13 +128,16 @@
 
                 <TextView
                     android:id="@+id/nav_preview_caption"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
+                    android:layout_marginStart="@dimen/avium_nav_caption_margin_start"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
                     android:fontFamily="sans-serif-medium"
+                    android:maxLines="2"
                     android:text="@string/navigation_gesture_short"
                     android:textColor="?attr/suwOnSurface"
-                    android:textSize="20sp" />
+                    android:textSize="@dimen/avium_nav_caption_text_size" />
             </LinearLayout>
 
             <!-- MD3E Segmented Option Cards (24dp outer / 6dp inner / 3dp gap) -->
@@ -148,6 +169,7 @@
                         android:id="@+id/label_nav_gesture"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
                         android:layout_weight="1"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/navigation_gesture_short"
@@ -197,6 +219,7 @@
                         android:id="@+id/label_nav_three"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
                         android:layout_weight="1"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/navigation_three_short"
@@ -245,6 +268,7 @@
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
                         android:layout_weight="1"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/navigation_hint_short"
