@@ -27,6 +27,7 @@ import android.os.UserHandle
 import android.os.UserManager
 import android.provider.Settings
 import android.util.Log
+import android.view.WindowManagerPolicyConstants
 
 /**
  * Executes the final Android 17 provisioning commit sequence and hands off cleanly to Home.
@@ -36,7 +37,87 @@ object SystemProvisioningHelper {
     private const val TAG = "SystemProvisioning"
     private const val ACTION_SETUP_WIZARD_FINISHED =
         "com.google.android.setupwizard.SETUP_WIZARD_FINISHED"
+    private const val PREFS_NAME = "avium_setup_wizard_state"
+    private const val KEY_PENDING_NAV_OVERLAY = "pending_nav_overlay_pkg"
+    private const val KEY_PENDING_NAV_HINT_SET = "pending_nav_hint_set"
+    private const val KEY_PENDING_NAV_HINT_VISIBLE = "pending_nav_hint_visible"
     const val SETTING_NAVIGATION_BAR_HINT = "navigation_bar_hint"
+
+    private fun setupPrefs(context: Context) =
+        context.createDeviceProtectedStorageContext()
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    /**
+     * Persists the user's pending navigation choice to both in-memory session state and
+     * Direct-Boot-safe preferences so it survives process restarts before Finish.
+     */
+    fun savePendingNavChoice(
+        context: Context,
+        overlayPkg: String,
+        hintVisible: Boolean?,
+    ) {
+        val state = AviumSetupApp.get(context).sessionState
+        state.pendingNavOverlayPkg = overlayPkg
+        state.pendingNavHintVisible = hintVisible
+        runCatching {
+            setupPrefs(context).edit().apply {
+                putString(KEY_PENDING_NAV_OVERLAY, overlayPkg)
+                if (hintVisible != null) {
+                    putBoolean(KEY_PENDING_NAV_HINT_SET, true)
+                    putBoolean(KEY_PENDING_NAV_HINT_VISIBLE, hintVisible)
+                } else {
+                    putBoolean(KEY_PENDING_NAV_HINT_SET, false)
+                    remove(KEY_PENDING_NAV_HINT_VISIBLE)
+                }
+            }.apply()
+        }.onFailure { err ->
+            Log.w(TAG, "Failed to persist pending navigation choice", err)
+        }
+    }
+
+    fun getPendingNavOverlayPkg(context: Context): String? {
+        val state = AviumSetupApp.get(context).sessionState
+        state.pendingNavOverlayPkg?.let { return it }
+        val persisted = runCatching {
+            setupPrefs(context).getString(KEY_PENDING_NAV_OVERLAY, null)
+        }.getOrNull()
+        if (persisted != null) {
+            state.pendingNavOverlayPkg = persisted
+        }
+        return persisted
+    }
+
+    fun getPendingNavHintVisible(context: Context): Boolean? {
+        val state = AviumSetupApp.get(context).sessionState
+        state.pendingNavHintVisible?.let { return it }
+        val persisted = runCatching {
+            val prefs = setupPrefs(context)
+            if (prefs.getBoolean(KEY_PENDING_NAV_HINT_SET, false)) {
+                prefs.getBoolean(KEY_PENDING_NAV_HINT_VISIBLE, true)
+            } else {
+                null
+            }
+        }.getOrNull()
+        if (persisted != null) {
+            state.pendingNavHintVisible = persisted
+        }
+        return persisted
+    }
+
+    private fun clearPendingNavChoice(context: Context) {
+        val state = AviumSetupApp.get(context).sessionState
+        state.pendingNavOverlayPkg = null
+        state.pendingNavHintVisible = null
+        runCatching {
+            setupPrefs(context).edit()
+                .remove(KEY_PENDING_NAV_OVERLAY)
+                .remove(KEY_PENDING_NAV_HINT_SET)
+                .remove(KEY_PENDING_NAV_HINT_VISIBLE)
+                .apply()
+        }.onFailure { err ->
+            Log.w(TAG, "Failed to clear persisted pending navigation choice", err)
+        }
+    }
 
     /**
      * Completes device provisioning in the verified order:
@@ -49,14 +130,28 @@ object SystemProvisioningHelper {
      */
     fun completeSetupAndLaunchHome(activity: Activity) {
         val app = AviumSetupApp.get(activity)
-        val state = app.sessionState
         val resolver = activity.contentResolver
 
         // 1. Apply deferred navigation overlay and hint visibility
-        state.pendingNavOverlayPkg?.let { overlayPkg ->
-            applyNavigationOverlay(overlayPkg)
+        val pendingNavOverlayPkg = getPendingNavOverlayPkg(activity)
+        val pendingNavHintVisible = getPendingNavHintVisible(activity)
+        pendingNavOverlayPkg?.let { overlayPkg ->
+            val applied = applyNavigationOverlay(overlayPkg, activity.userId)
+            if (applied) {
+                navModeForOverlay(overlayPkg)?.let { navMode ->
+                    runCatching {
+                        Settings.Secure.putString(
+                            resolver,
+                            Settings.Secure.NAVIGATION_MODE,
+                            navMode.toString(),
+                        )
+                    }.onFailure { err ->
+                        Log.w(TAG, "Failed to sync ${Settings.Secure.NAVIGATION_MODE}=$navMode", err)
+                    }
+                }
+            }
         }
-        state.pendingNavHintVisible?.let { hintVisible ->
+        pendingNavHintVisible?.let { hintVisible ->
             runCatching {
                 Settings.Secure.putInt(
                     resolver,
@@ -67,6 +162,7 @@ object SystemProvisioningHelper {
                 Log.w(TAG, "Failed to persist $SETTING_NAVIGATION_BAR_HINT=$hintVisible", err)
             }
         }
+        clearPendingNavChoice(activity)
 
         // 2. Commit provisioning flags
         val userManager = activity.getSystemService(UserManager::class.java)
@@ -123,9 +219,17 @@ object SystemProvisioningHelper {
     }
 
     /**
-     * Enables [packageName] exclusively within its overlay category for the current user.
+     * Enables [packageName] exclusively within its overlay category for [userId].
+     *
+     * Uses the concrete calling user ID (default [UserHandle.myUserId]) rather than
+     * [UserHandle.USER_CURRENT] (-2), because OverlayManagerService.handleIncomingUser enforces
+     * INTERACT_ACROSS_USERS_FULL whenever userId != callingUserId.
      */
-    fun applyNavigationOverlay(packageName: String): Boolean {
+    fun applyNavigationOverlay(
+        packageName: String,
+        userId: Int = UserHandle.myUserId(),
+    ): Boolean {
+        val targetUserId = if (userId >= 0) userId else UserHandle.myUserId()
         return runCatching {
             val service = ServiceManager.getService(Context.OVERLAY_SERVICE)
             val overlayManager = IOverlayManager.Stub.asInterface(service)
@@ -133,11 +237,30 @@ object SystemProvisioningHelper {
                 Log.w(TAG, "IOverlayManager service unavailable for $packageName")
                 false
             } else {
-                overlayManager.setEnabledExclusiveInCategory(packageName, UserHandle.USER_CURRENT)
+                val applied = overlayManager.setEnabledExclusiveInCategory(
+                    packageName,
+                    targetUserId,
+                )
+                if (applied) {
+                    Log.i(TAG, "Enabled navigation overlay $packageName for user=$targetUserId")
+                } else {
+                    Log.w(
+                        TAG,
+                        "setEnabledExclusiveInCategory returned false for $packageName (user=$targetUserId)",
+                    )
+                }
+                applied
             }
         }.onFailure { err ->
-            Log.w(TAG, "Failed to enable navigation overlay $packageName", err)
+            Log.e(TAG, "Failed to enable navigation overlay $packageName for user=$targetUserId", err)
         }.getOrDefault(false)
+    }
+
+    private fun navModeForOverlay(packageName: String): Int? = when (packageName) {
+        SetupStep.NAV_OVERLAY_GESTURAL -> WindowManagerPolicyConstants.NAV_BAR_MODE_GESTURAL
+        SetupStep.NAV_OVERLAY_TWO_BUTTON -> WindowManagerPolicyConstants.NAV_BAR_MODE_2BUTTON
+        SetupStep.NAV_OVERLAY_THREE_BUTTON -> WindowManagerPolicyConstants.NAV_BAR_MODE_3BUTTON
+        else -> null
     }
 
     /**

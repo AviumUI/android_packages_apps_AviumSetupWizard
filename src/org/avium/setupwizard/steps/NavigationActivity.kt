@@ -107,7 +107,7 @@ class NavigationActivity : BaseSetupActivity() {
         cardNavGesture.visibility = if (hasGestureOverlay) View.VISIBLE else View.GONE
         cardNavThreeButton.visibility = if (hasThreeButtonOverlay) View.VISIBLE else View.GONE
 
-        val initialHintVisible = sessionState.pendingNavHintVisible
+        val initialHintVisible = SystemProvisioningHelper.getPendingNavHintVisible(this)
             ?: (Settings.Secure.getInt(
                 contentResolver,
                 SystemProvisioningHelper.SETTING_NAVIGATION_BAR_HINT,
@@ -167,7 +167,7 @@ class NavigationActivity : BaseSetupActivity() {
     }
 
     private fun resolveInitialGestureChoice(): Boolean {
-        return when (sessionState.pendingNavOverlayPkg) {
+        return when (SystemProvisioningHelper.getPendingNavOverlayPkg(this)) {
             SetupStep.NAV_OVERLAY_GESTURAL -> hasGestureOverlay
             SetupStep.NAV_OVERLAY_THREE_BUTTON -> !hasThreeButtonOverlay
             else -> {
@@ -280,15 +280,16 @@ class NavigationActivity : BaseSetupActivity() {
     }
 
     private fun persistPendingChoice() {
-        sessionState.pendingNavOverlayPkg = if (isGestureSelected) {
+        val overlayPkg = if (isGestureSelected) {
             SetupStep.NAV_OVERLAY_GESTURAL
         } else {
             SetupStep.NAV_OVERLAY_THREE_BUTTON
         }
-        sessionState.pendingNavHintVisible = if (isGestureSelected) {
+        val hintVisible = if (isGestureSelected) {
             switchNavHint.isChecked
         } else {
             null
         }
+        SystemProvisioningHelper.savePendingNavChoice(this, overlayPkg, hintVisible)
     }
 }

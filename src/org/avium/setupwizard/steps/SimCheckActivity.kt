@@ -81,7 +81,9 @@ class SimCheckActivity : BaseSetupActivity() {
     override fun onSetupViews(savedInstanceState: Bundle?) {
         hasAutoAdvanced = savedInstanceState?.getBoolean(KEY_HAS_AUTO_ADVANCED, false) ?: false
 
-        if (savedInstanceState == null && !SetupStep.SIM.isStepRequired(this)) {
+        if (!SetupStep.hasSimHardware(this) ||
+            (savedInstanceState == null && !SetupStep.SIM.isStepRequired(this))
+        ) {
             onNavigateNext()
             finish()
             return
@@ -211,7 +213,10 @@ class SimCheckActivity : BaseSetupActivity() {
             return true
         }
 
-        val slotCount = runCatching { tm.activeModemCount }.getOrDefault(1).coerceAtLeast(1)
+        val slotCount = runCatching { tm.activeModemCount }.getOrDefault(0)
+        if (slotCount <= 0) {
+            return false
+        }
         for (slot in 0 until slotCount) {
             val state = runCatching { tm.getSimState(slot) }
                 .getOrDefault(TelephonyManager.SIM_STATE_UNKNOWN)

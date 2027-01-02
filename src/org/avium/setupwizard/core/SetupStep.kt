@@ -23,6 +23,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Build
+import android.os.SystemProperties
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 
@@ -85,12 +87,90 @@ enum class SetupStep(val activityClassName: String) {
             entries.firstOrNull { it.activityClassName == clazz.name }
 
         /**
-         * Show the SIM check step only on telephony-capable devices where no SIM is currently
+         * Returns true only if this device actually has cellular/SIM hardware.
+         *
+         * Guards against Wi-Fi-only tablets (such as devices sharing a cellular SoC tree that
+         * still declare FEATURE_TELEPHONY) by checking ro.radio.noril, ro.carrier=wifi-only,
+         * ro.telephony.sim_slots.count, telephony subscription sub-features, voice/SMS/data
+         * capability, active/supported modem count, and reported UICC slots.
+         */
+        fun hasSimHardware(context: Context): Boolean {
+            val noRil = SystemProperties.get("ro.radio.noril", "").trim()
+            if (noRil.equals("true", ignoreCase = true) ||
+                noRil.equals("yes", ignoreCase = true) ||
+                noRil.equals("y", ignoreCase = true) ||
+                noRil == "1"
+            ) {
+                return false
+            }
+            if (SystemProperties.get("ro.carrier", "").trim()
+                    .equals("wifi-only", ignoreCase = true)
+            ) {
+                return false
+            }
+            if (SystemProperties.getInt("ro.telephony.sim_slots.count", -1) == 0) {
+                return false
+            }
+
+            val pm = context.packageManager
+            if (!pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) {
+                return false
+            }
+
+            val vendorApiLevel = SystemProperties.getInt(
+                "ro.vendor.api_level",
+                Build.VERSION.DEVICE_INITIAL_SDK_INT,
+            )
+            val hasSubscriptionFeature =
+                pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_SUBSCRIPTION)
+            if (vendorApiLevel >= Build.VENDOR_API_2024_Q2 && !hasSubscriptionFeature) {
+                return false
+            }
+            val hasAnySimRadioFeature = hasSubscriptionFeature ||
+                pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_GSM) ||
+                pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_CDMA) ||
+                pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_EUICC)
+            if (!hasAnySimRadioFeature) {
+                return false
+            }
+
+            val tm = context.getSystemService(TelephonyManager::class.java) ?: return false
+            val hasAnyCapability = runCatching {
+                tm.isDeviceVoiceCapable || tm.isDeviceSmsCapable || tm.isDataCapable
+            }.getOrDefault(false)
+            if (!hasAnyCapability) {
+                return false
+            }
+
+            val activeModemCount = runCatching { tm.activeModemCount }.getOrDefault(0)
+            val supportedModemCount = runCatching { tm.supportedModemCount }.getOrDefault(0)
+            if (activeModemCount <= 0 || supportedModemCount <= 0) {
+                return false
+            }
+
+            val uiccSlots = runCatching { tm.uiccSlotsInfo }.getOrNull()
+            if (uiccSlots != null && uiccSlots.isEmpty()) {
+                return false
+            }
+
+            return true
+        }
+
+        /**
+         * Returns true if the device supports cellular voice calling (e.g. for Emergency Dialer).
+         */
+        fun isVoiceCapable(context: Context): Boolean {
+            if (!hasSimHardware(context)) return false
+            val tm = context.getSystemService(TelephonyManager::class.java) ?: return false
+            return runCatching { tm.isDeviceVoiceCapable }.getOrDefault(false)
+        }
+
+        /**
+         * Show the SIM check step only on SIM-capable devices where no SIM is currently
          * ready or subscribed (so users can insert a SIM card or tap Skip).
          */
         private fun isSimCheckRequired(context: Context): Boolean {
-            val pm = context.packageManager
-            if (!pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) {
+            if (!hasSimHardware(context)) {
                 return false
             }
             val tm = context.getSystemService(TelephonyManager::class.java) ?: return false
@@ -99,7 +179,10 @@ enum class SetupStep(val activityClassName: String) {
             if (!activeSubs.isNullOrEmpty()) {
                 return false
             }
-            val slotCount = tm.activeModemCount.coerceAtLeast(1)
+            val slotCount = runCatching { tm.activeModemCount }.getOrDefault(0)
+            if (slotCount <= 0) {
+                return false
+            }
             for (slot in 0 until slotCount) {
                 val state = runCatching { tm.getSimState(slot) }
                     .getOrDefault(TelephonyManager.SIM_STATE_UNKNOWN)
@@ -121,7 +204,7 @@ enum class SetupStep(val activityClassName: String) {
         private fun isNetworkStepRequired(context: Context): Boolean {
             val pm = context.packageManager
             val hasWifi = pm.hasSystemFeature(PackageManager.FEATURE_WIFI)
-            val hasTelephony = pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
+            val hasTelephony = hasSimHardware(context)
             if (!hasWifi && !hasTelephony) {
                 return false
             }

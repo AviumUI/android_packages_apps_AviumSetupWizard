@@ -23,7 +23,6 @@ import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.Handler
@@ -126,7 +125,7 @@ class WelcomeActivity : BaseSetupActivity() {
 
         visionSettingsButton.setOnClickListener { launchVisionSettings() }
 
-        val hasTelephony = packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
+        val hasTelephony = SetupStep.isVoiceCapable(this)
         setupExpressiveFooter(
             primaryTextRes = R.string.action_start_short,
             onPrimaryClick = { onNavigateNext() },

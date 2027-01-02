@@ -106,9 +106,11 @@ class FinishActivity : BaseSetupActivity() {
         }
         labels.add(getString(themeRes))
 
-        val navLabel = when (sessionState.pendingNavOverlayPkg) {
+        val pendingNavOverlay = SystemProvisioningHelper.getPendingNavOverlayPkg(this)
+        val pendingNavHintVisible = SystemProvisioningHelper.getPendingNavHintVisible(this)
+        val navLabel = when (pendingNavOverlay) {
             SetupStep.NAV_OVERLAY_THREE_BUTTON -> getString(R.string.navigation_three_short)
-            else -> if (sessionState.pendingNavHintVisible == false) {
+            else -> if (pendingNavHintVisible == false) {
                 getString(R.string.finish_chip_gesture_no_hint)
             } else {
                 getString(R.string.navigation_gesture_short)
